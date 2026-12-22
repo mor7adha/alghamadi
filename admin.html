@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة تحكم المتجر | مؤسسة علي يوسف الغامدي للتجارة</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#1C2228',
+            stainless: '#E6EAEE',
+            soft: '#F4F6F8',
+            steel: '#64748B',
+            burgundy: '#5A1F18',
+            burgundyDark: '#42140F',
+          },
+          fontFamily: {
+            sans: ['IBM Plex Sans Arabic', 'Tajawal', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif; -webkit-font-smoothing: antialiased; }
+    .drop-active { border-color: #5A1F18 !important; background-color: #fdf7f6 !important; }
+  </style>
+</head>
+<body class="bg-[#F4F6F8] text-charcoal min-h-screen">
+
+  <!-- ================= TOAST NOTIFICATION ================= -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full shadow-lg text-sm font-medium transition"></div>
+
+  <!-- ================= LOGIN SCREEN ================= -->
+  <section id="login-view" class="min-h-screen flex items-center justify-center p-5">
+    <div class="w-full max-w-md bg-white rounded-3xl border border-charcoal/[0.07] shadow-xl shadow-charcoal/5 p-7 sm:p-9">
+      <div class="flex flex-col items-center text-center mb-8">
+        <span class="w-16 h-16 rounded-2xl bg-soft border border-stainless flex items-center justify-center p-2.5 mb-4">
+          <img src="assets/logo.png" alt="شعار المؤسسة" class="w-full h-full object-contain" />
+        </span>
+        <h1 class="text-xl font-bold">لوحة تحكم المتجر</h1>
+        <p class="text-xs text-steel mt-1">مؤسسة علي يوسف الغامدي للتجارة</p>
+      </div>
+
+      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label for="login-user" class="block text-xs font-medium text-charcoal mb-1.5">اسم المستخدم</label>
+          <input id="login-user" type="text" required autocomplete="username" placeholder="admin" class="w-full bg-soft border border-stainless rounded-xl px-4 py-3 text-sm focus:outline-none focus:bg-white focus:border-charcoal transition" />
+        </div>
+
+        <div>
+          <label for="login-pass" class="block text-xs font-medium text-charcoal mb-1.5">كلمة المرور</label>
+          <div class="relative">
+            <input id="login-pass" type="password" required autocomplete="current-password" placeholder="••••••" class="w-full bg-soft border border-stainless rounded-xl px-4 py-3 pl-11 text-sm focus:outline-none focus:bg-white focus:border-charcoal transition" />
+            <button type="button" onclick="togglePassVisibility()" class="absolute left-3 top-1/2 -translate-y-1/2 text-steel hover:text-charcoal p-1" aria-label="إظهار كلمة المرور">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.46 12C3.73 7.94 7.52 5 12 5c4.48 0 8.27 2.94 9.54 7-1.27 4.06-5.06 7-9.54 7-4.48 0-8.27-2.94-9.54-7z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <p id="login-error" class="hidden text-xs text-red-600 bg-red-50 border border-red-100 rounded-xl px-3.5 py-2.5"></p>
+
+        <button id="login-btn" type="submit" class="w-full bg-burgundy hover:bg-burgundyDark text-white text-sm font-medium py-3.5 rounded-full transition">
+          تسجيل الدخول
+        </button>
+      </form>
+
+      <div class="mt-6 pt-5 border-t border-stainless/70 flex items-center justify-between text-xs text-steel">
+        <a href="index.html" class="hover:text-charcoal transition">← الرجوع للموقع</a>
+        <span id="login-mode-hint"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DASHBOARD VIEW ================= -->
+  <div id="dashboard-view" class="hidden min-h-screen flex flex-col">
+
+    <!-- Top Navbar -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stainless">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 h-18 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-soft border border-stainless flex items-center justify-center p-1.5">
+            <img src="assets/logo.png" alt="شعار المؤسسة" class="w-full h-full object-contain" />
+          </span>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sm sm:text-[15px]">لوحة تحكم المنتجات</span>
+              <span id="mode-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-soft text-steel"></span>
+            </div>
+            <span class="block text-[11px] text-steel">إضافة وتعديل المنتجات والأسعار والوصف والصور</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="index.html" target="_blank" class="inline-flex items-center gap-1.5 border border-charcoal/15 hover:border-charcoal/40 bg-white text-xs font-medium px-4 py-2.5 rounded-full transition">
+            <span>معاينة الموقع</span>
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+          <button type="button" onclick="openPasswordModal(true)" class="border border-charcoal/15 hover:border-charcoal/40 bg-white text-xs font-medium px-4 py-2.5 rounded-full transition">
+            بيانات الدخول
+          </button>
+          <button type="button" onclick="handleLogout()" class="bg-charcoal hover:bg-burgundy text-white text-xs font-medium px-4 py-2.5 rounded-full transition">
+            خروج
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto w-full px-5 lg:px-8 py-8 flex-1">
+
+      <!-- Stats Strip -->
+      <div class="grid grid-cols-3 gap-4 mb-7">
+        <div class="bg-white rounded-2xl border border-charcoal/[0.06] p-4 sm:p-5">
+          <span class="block text-xs text-steel mb-1">إجمالي المعروض</span>
+          <span id="stat-total" class="text-2xl font-bold">0</span>
+        </div>
+        <div class="bg-white rounded-2xl border border-charcoal/[0.06] p-4 sm:p-5">
+          <span class="block text-xs text-steel mb-1">أعمال التفصيل</span>
+          <span id="stat-stainless" class="text-2xl font-bold text-charcoal">0</span>
+        </div>
+        <div class="bg-white rounded-2xl border border-charcoal/[0.06] p-4 sm:p-5">
+          <span class="block text-xs text-steel mb-1">المنتجات الجاهزة</span>
+          <span id="stat-ready" class="text-2xl font-bold text-burgundy">0</span>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-7 items-start">
+
+        <!-- ================= FORM: ADD / EDIT PRODUCT ================= -->
+        <section class="lg:col-span-5 bg-white rounded-3xl border border-charcoal/[0.06] p-6 sm:p-7 lg:sticky lg:top-24">
+          <div class="flex items-center justify-between mb-5">
+            <h2 id="form-title" class="text-lg font-semibold">إضافة منتج جديد</h2>
+            <button id="cancel-edit-btn" type="button" onclick="resetForm()" class="hidden text-xs text-burgundy hover:underline font-medium">
+              إلغاء التعديل
+            </button>
+          </div>
+
+          <form id="product-form" onsubmit="handleSaveProduct(event)" class="space-y-4">
+            <input id="edit-id" type="hidden" value="" />
+
+            <!-- Image Upload Box -->
+            <div>
+              <label class="block text-xs font-medium text-charcoal mb-1.5">صورة المنتج *</label>
+              <div
+                id="drop-zone"
+                onclick="document.getElementById('prod-file').click()"
+                class="relative cursor-pointer rounded-2xl border-2 border-dashed border-stainless hover:border-charcoal/40 bg-soft/70 transition overflow-hidden"
+              >
+                <input id="prod-file" type="file" accept="image/*" class="hidden" onchange="handleFilePicked(event)" />
+
+                <div id="upload-placeholder" class="py-8 px-4 text-center">
+                  <span class="w-11 h-11 rounded-full bg-white border border-stainless mx-auto flex items-center justify-center text-steel mb-2.5">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.59-4.59a2 2 0 012.82 0L16 16m-2-2l1.59-1.59a2 2 0 012.82 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  </span>
+                  <span class="block text-xs font-medium text-charcoal">اضغط لاختيار صورة من جهازك أو اسحبها هنا</span>
+                  <span class="block text-[11px] text-steel mt-1">JPG أو PNG أو WebP — تُضبط تلقائياً للمتجر</span>
+                </div>
+
+                <div id="upload-preview-wrap" class="hidden relative aspect-[5/4] bg-[#EEF0F2]">
+                  <img id="upload-preview" src="" alt="معاينة الصورة" class="w-full h-full object-cover" />
+                  <span class="absolute bottom-3 right-3 bg-charcoal/80 text-white text-[11px] px-3 py-1 rounded-full">اضغط لتغيير الصورة</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product Name -->
+            <div>
+              <label for="prod-name" class="block text-xs font-medium text-charcoal mb-1.5">اسم المنتج *</label>
+              <input id="prod-name" type="text" required placeholder="مثال: قدر ستانلس ستيل تجاري 60 لتر" class="w-full bg-soft border border-stainless rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:bg-white focus:border-charcoal transition" />
+            </div>
+
+            <!-- Price + Quick Helpers -->
+            <div>
+              <label for="prod-price" class="block text-xs font-medium text-charcoal mb-1.5">السعر *</label>
+              <input id="prod-price" type="text" required placeholder="مثال: 380 ر.س" class="w-full bg-soft border border-stainless rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:bg-white focus:border-charcoal transition" />
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <button type="button" onclick="appendCurrency()" class="text-[11px] bg-soft hover:bg-stainless text-charcoal px-2.5 py-1 rounded-full transition">+ ر.س</button>
+                <button type="button" onclick="setPricePreset('حسب المقاس')" class="text-[11px] bg-soft hover:bg-stainless text-charcoal px-2.5 py-1 rounded-full transition">حسب المقاس</button>
+                <button type="button" onclick="setPricePreset('اطلب السعر')" class="text-[11px] bg-soft hover:bg-stainless text-charcoal px-2.5 py-1 rounded-full transition">اطلب السعر</button>
+              </div>
+            </div>
+
+            <!-- Category -->
+            <div>
+              <label for="prod-category" class="block text-xs font-medium text-charcoal mb-1.5">القسم</label>
+              <select id="prod-category" class="w-full bg-soft border border-stainless rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:bg-white focus:border-charcoal transition">
+                <option value="ready">معدات ومنتجات جاهزة</option>
+                <option value="stainless">تفصيل ستانلس ستيل</option>
+              </select>
+            </div>
+
+            <!-- Description -->
+            <div>
+              <label for="prod-desc" class="block text-xs font-medium text-charcoal mb-1.5">وصف المنتج *</label>
+              <textarea id="prod-desc" rows="3" required placeholder="اكتب مواصفات المنتج، المقاس، السماكة، أو الاستخدام..." class="w-full bg-soft border border-stainless rounded-xl px-4 py-2.5 text-sm resize-none focus:outline-none focus:bg-white focus:border-charcoal transition"></textarea>
+            </div>
+
+            <!-- Optional Tags -->
+            <div>
+              <label for="prod-tags" class="block text-xs font-medium text-charcoal mb-1.5">شارات مختصرة <span class="text-steel font-normal">(اختياري — افصل بفاصلة)</span></label>
+              <input id="prod-tags" type="text" placeholder="مثال: متوفر، جملة وتجزئة، ستانلس 304" class="w-full bg-soft border border-stainless rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:bg-white focus:border-charcoal transition" />
+            </div>
+
+            <button id="save-prod-btn" type="submit" class="w-full bg-burgundy hover:bg-burgundyDark text-white text-sm font-medium py-3.5 rounded-full transition">
+              نشر المنتج في المتجر
+            </button>
+          </form>
+        </section>
+
+        <!-- ================= CURRENT PRODUCTS LIST ================= -->
+        <section class="lg:col-span-7">
+          <div class="bg-white rounded-3xl border border-charcoal/[0.06] p-6 sm:p-7">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+              <div>
+                <h2 class="text-lg font-semibold">المنتجات المعروضة حالياً</h2>
+                <p class="text-xs text-steel mt-0.5">يمكنك تعديل أي منتج أو حذفه في أي وقت</p>
+              </div>
+              <div class="flex items-center gap-1.5 bg-soft rounded-full p-1 self-start sm:self-auto">
+                <button type="button" data-afilter="all" onclick="setAdminFilter('all')" class="atab text-xs px-3.5 py-1.5 rounded-full bg-charcoal text-white transition">الكل</button>
+                <button type="button" data-afilter="stainless" onclick="setAdminFilter('stainless')" class="atab text-xs px-3.5 py-1.5 rounded-full text-charcoal transition">التفصيل</button>
+                <button type="button" data-afilter="ready" onclick="setAdminFilter('ready')" class="atab text-xs px-3.5 py-1.5 rounded-full text-charcoal transition">الجاهز</button>
+              </div>
+            </div>
+
+            <div id="admin-products-list" class="space-y-3"></div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= CHANGE PASSWORD MODAL ================= -->
+  <div id="pass-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-5 bg-charcoal/50 backdrop-blur-[2px]">
+    <div class="w-full max-w-md bg-white rounded-3xl p-7 shadow-xl">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-base font-bold">تغيير بيانات دخول الأدمن</h3>
+        <button type="button" onclick="openPasswordModal(false)" class="w-8 h-8 rounded-full bg-soft flex items-center justify-center text-sm">✕</button>
+      </div>
+      <form onsubmit="handleChangePassword(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-medium mb-1">اسم المستخدم الجديد</label>
+          <input id="new-username" type="text" required class="w-full bg-soft border border-stainless rounded-xl px-4 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium mb-1">كلمة المرور الحالية</label>
+          <input id="curr-password" type="password" required class="w-full bg-soft border border-stainless rounded-xl px-4 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium mb-1">كلمة المرور الجديدة</label>
+          <input id="new-password" type="password" required minlength="4" placeholder="4 خانات على الأقل" class="w-full bg-soft border border-stainless rounded-xl px-4 py-2.5 text-sm" />
+        </div>
+        <button type="submit" class="w-full bg-burgundy hover:bg-burgundyDark text-white text-sm font-medium py-3 rounded-full transition">
+          حفظ بيانات الدخول الجديدة
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/store.js"></script>
+  <script>
+    let allProducts = [];
+    let adminFilter = 'all';
+    let currentImageData = '';
+    let currentAdminUser = 'admin';
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg, isError = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = `fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full shadow-lg text-sm font-medium transition ${
+        isError ? 'bg-red-600 text-white' : 'bg-charcoal text-white'
+      }`;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function togglePassVisibility() {
+      const inp = document.getElementById('login-pass');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    async function init() {
+      const mode = await window.AlghamadiStore.detectMode();
+      document.getElementById('login-mode-hint').textContent =
+        mode === 'server' ? 'متصل بالخادم المحلي' : 'وضع المتصفح المباشر';
+
+      const session = await window.AlghamadiStore.checkSession();
+      if (session) {
+        currentAdminUser = session.username;
+        showDashboard(session.mode);
+      } else {
+        document.getElementById('login-view').classList.remove('hidden');
+        document.getElementById('dashboard-view').classList.add('hidden');
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('login-error');
+      const btn = document.getElementById('login-btn');
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'جاري التحقق...';
+
+      try {
+        const user = document.getElementById('login-user').value.trim();
+        const pass = document.getElementById('login-pass').value;
+        const session = await window.AlghamadiStore.login(user, pass);
+        currentAdminUser = session.username;
+        document.getElementById('login-pass').value = '';
+        showDashboard(session.mode);
+      } catch (err) {
+        errEl.textContent = err.message || 'فشل تسجيل الدخول';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'تسجيل الدخول';
+      }
+    }
+
+    async function showDashboard(mode) {
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('dashboard-view').classList.remove('hidden');
+      const badge = document.getElementById('mode-badge');
+      if (mode === 'server') {
+        badge.textContent = 'حفظ دائم على الخادم';
+        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+      } else {
+        badge.textContent = 'حفظ في المتصفح';
+        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200';
+      }
+      await refreshProducts();
+    }
+
+    async function handleLogout() {
+      await window.AlghamadiStore.logout();
+      resetForm();
+      document.getElementById('dashboard-view').classList.add('hidden');
+      document.getElementById('login-view').classList.remove('hidden');
+    }
+
+    async function refreshProducts() {
+      allProducts = await window.AlghamadiStore.getProducts();
+      document.getElementById('stat-total').textContent = allProducts.length;
+      document.getElementById('stat-stainless').textContent = allProducts.filter(p => p.category === 'stainless').length;
+      document.getElementById('stat-ready').textContent = allProducts.filter(p => p.category === 'ready').length;
+      renderAdminProducts();
+    }
+
+    function setAdminFilter(f) {
+      adminFilter = f;
+      document.querySelectorAll('.atab').forEach(b => {
+        const on = b.dataset.afilter === f;
+        b.classList.toggle('bg-charcoal', on);
+        b.classList.toggle('text-white', on);
+        b.classList.toggle('text-charcoal', !on);
+      });
+      renderAdminProducts();
+    }
+
+    function renderAdminProducts() {
+      const box = document.getElementById('admin-products-list');
+      const list = adminFilter === 'all' ? allProducts : allProducts.filter(p => p.category === adminFilter);
+
+      if (!list.length) {
+        box.innerHTML = `
+          <div class="py-14 text-center bg-soft/60 rounded-2xl border border-dashed border-stainless">
+            <p class="text-sm font-medium text-charcoal mb-1">لا توجد منتجات في هذا القسم بعد</p>
+            <p class="text-xs text-steel">استخدم النموذج الجانبي لإضافة أول منتج مع صورته وسعره ووصفه.</p>
+          </div>
+        `;
+        return;
+      }
+
+      box.innerHTML = list.slice().reverse().map(p => `
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 p-3.5 rounded-2xl border border-stainless/80 hover:border-charcoal/20 bg-white transition">
+          <img src="${esc(p.image)}" alt="${esc(p.name)}" class="w-full sm:w-20 h-40 sm:h-20 rounded-xl object-cover bg-soft shrink-0" style="object-position:${esc(p.pos || 'center')}" />
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <h3 class="text-sm font-semibold truncate">${esc(p.name)}</h3>
+              <span class="text-[10px] px-2 py-0.5 rounded-full ${
+                p.category === 'stainless' ? 'bg-soft text-charcoal' : 'bg-burgundy/10 text-burgundy'
+              }">
+                ${p.category === 'stainless' ? 'تفصيل ستانلس' : 'منتج جاهز'}
+              </span>
+            </div>
+            <span class="block text-sm font-bold text-burgundy mb-1">${esc(p.price)}</span>
+            ${p.description ? `<p class="text-xs text-steel line-clamp-2">${esc(p.description)}</p>` : ''}
+          </div>
+          <div class="flex sm:flex-col gap-2 shrink-0">
+            <button type="button" onclick="startEdit(${Number(p.id)})" class="flex-1 sm:flex-none text-xs font-medium bg-soft hover:bg-stainless text-charcoal px-4 py-2 rounded-full transition">
+              تعديل
+            </button>
+            <button type="button" onclick="confirmDelete(${Number(p.id)})" class="flex-1 sm:flex-none text-xs font-medium bg-red-50 hover:bg-red-100 text-red-700 px-4 py-2 rounded-full transition">
+              حذف
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ---- Image Upload & Drag/Drop ----
+    const dropZone = document.getElementById('drop-zone');
+    ['dragenter', 'dragover'].forEach(ev => {
+      dropZone.addEventListener(ev, (e) => {
+        e.preventDefault();
+        dropZone.classList.add('drop-active');
+      });
+    });
+    ['dragleave', 'drop'].forEach(ev => {
+      dropZone.addEventListener(ev, (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('drop-active');
+      });
+    });
+    dropZone.addEventListener('drop', async (e) => {
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) await processImageFile(file);
+    });
+
+    async function handleFilePicked(e) {
+      const file = e.target.files && e.target.files[0];
+      if (file) await processImageFile(file);
+    }
+
+    async function processImageFile(file) {
+      try {
+        currentImageData = await window.AlghamadiStore.compressImageFile(file);
+        showImagePreview(currentImageData);
+      } catch (err) {
+        showToast(err.message || 'تعذر قراءة الصورة', true);
+      }
+    }
+
+    function showImagePreview(src) {
+      const placeholder = document.getElementById('upload-placeholder');
+      const wrap = document.getElementById('upload-preview-wrap');
+      const img = document.getElementById('upload-preview');
+      if (src) {
+        img.src = src;
+        placeholder.classList.add('hidden');
+        wrap.classList.remove('hidden');
+      } else {
+        img.src = '';
+        wrap.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+      }
+    }
+
+    function appendCurrency() {
+      const inp = document.getElementById('prod-price');
+      const val = inp.value.trim();
+      if (!val) {
+        inp.focus();
+        return;
+      }
+      if (!val.includes('ر.س') && !val.includes('ريال')) {
+        inp.value = val + ' ر.س';
+      }
+    }
+
+    function setPricePreset(text) {
+      document.getElementById('prod-price').value = text;
+    }
+
+    function parseTags(raw) {
+      return String(raw || '')
+        .split(/[،,]/)
+        .map(t => t.trim())
+        .filter(Boolean)
+        .slice(0, 4);
+    }
+
+    async function handleSaveProduct(e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-id').value;
+      const name = document.getElementById('prod-name').value.trim();
+      const price = document.getElementById('prod-price').value.trim();
+      const category = document.getElementById('prod-category').value;
+      const description = document.getElementById('prod-desc').value.trim();
+      const tags = parseTags(document.getElementById('prod-tags').value);
+
+      if (!currentImageData) {
+        showToast('يرجى اختيار صورة للمنتج أولاً', true);
+        return;
+      }
+
+      const btn = document.getElementById('save-prod-btn');
+      btn.disabled = true;
+      btn.textContent = 'جاري الحفظ...';
+
+      try {
+        if (editId) {
+          await window.AlghamadiStore.updateProduct(Number(editId), {
+            name,
+            price,
+            category,
+            description,
+            tags,
+            image: currentImageData,
+          });
+          showToast('تم حفظ تعديلات المنتج بنجاح');
+        } else {
+          await window.AlghamadiStore.addProduct({
+            name,
+            price,
+            category,
+            description,
+            tags,
+            image: currentImageData,
+          });
+          showToast('تمت إضافة المنتج ونشره في المتجر');
+        }
+        resetForm();
+        await refreshProducts();
+      } catch (err) {
+        showToast(err.message || 'حدث خطأ أثناء الحفظ', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = document.getElementById('edit-id').value ? 'حفظ التعديلات' : 'نشر المنتج في المتجر';
+      }
+    }
+
+    function startEdit(id) {
+      const p = allProducts.find(x => Number(x.id) === Number(id));
+      if (!p) return;
+      document.getElementById('edit-id').value = p.id;
+      document.getElementById('prod-name').value = p.name || '';
+      document.getElementById('prod-price').value = p.price || '';
+      document.getElementById('prod-category').value = p.category || 'ready';
+      document.getElementById('prod-desc').value = p.description || '';
+      document.getElementById('prod-tags').value = Array.isArray(p.tags) ? p.tags.join('، ') : '';
+      currentImageData = p.image || '';
+      showImagePreview(currentImageData);
+
+      document.getElementById('form-title').textContent = 'تعديل المنتج';
+      document.getElementById('save-prod-btn').textContent = 'حفظ التعديلات';
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetForm() {
+      document.getElementById('product-form').reset();
+      document.getElementById('edit-id').value = '';
+      document.getElementById('prod-category').value = 'ready';
+      document.getElementById('prod-file').value = '';
+      currentImageData = '';
+      showImagePreview('');
+      document.getElementById('form-title').textContent = 'إضافة منتج جديد';
+      document.getElementById('save-prod-btn').textContent = 'نشر المنتج في المتجر';
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+    }
+
+    async function confirmDelete(id) {
+      const p = allProducts.find(x => Number(x.id) === Number(id));
+      if (!p) return;
+      if (!confirm(`هل أنت متأكد من حذف "${p.name}" من المتجر؟`)) return;
+      try {
+        await window.AlghamadiStore.deleteProduct(id);
+        if (String(document.getElementById('edit-id').value) === String(id)) {
+          resetForm();
+        }
+        showToast('تم حذف المنتج');
+        await refreshProducts();
+      } catch (err) {
+        showToast(err.message || 'تعذر حذف المنتج', true);
+      }
+    }
+
+    function openPasswordModal(open) {
+      const m = document.getElementById('pass-modal');
+      if (open) {
+        document.getElementById('new-username').value = currentAdminUser;
+        document.getElementById('curr-password').value = '';
+        document.getElementById('new-password').value = '';
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      } else {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    }
+
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      try {
+        const newU = document.getElementById('new-username').value.trim();
+        const currP = document.getElementById('curr-password').value;
+        const newP = document.getElementById('new-password').value;
+        const res = await window.AlghamadiStore.changePassword(currP, newU, newP);
+        currentAdminUser = res.username || newU;
+        openPasswordModal(false);
+        showToast('تم تحديث بيانات الدخول بنجاح');
+      } catch (err) {
+        showToast(err.message || 'تعذر تغيير كلمة المرور', true);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

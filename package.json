@@ -1,0 +1,12 @@
+{
+  "name": "alghamadi-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "مؤسسة علي يوسف الغامدي للتجارة — صفحة الهبوط والمتجر ولوحة التحكم",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}
