@@ -212,9 +212,11 @@
     const item = {
       id: nextId,
       name: String(payload.name || '').trim(),
+      nameEn: String(payload.nameEn || '').trim(),
       category: payload.category === 'stainless' ? 'stainless' : 'ready',
       price: String(payload.price || '').trim(),
       description: String(payload.description || '').trim(),
+      descriptionEn: String(payload.descriptionEn || '').trim(),
       image: payload.image,
       pos: 'center',
       tags: Array.isArray(payload.tags) ? payload.tags : [],
@@ -245,8 +247,10 @@
     list[idx] = {
       ...list[idx],
       name: String(payload.name ?? list[idx].name).trim(),
+      nameEn: String(payload.nameEn ?? list[idx].nameEn ?? '').trim(),
       price: String(payload.price ?? list[idx].price).trim(),
       description: String(payload.description ?? list[idx].description ?? '').trim(),
+      descriptionEn: String(payload.descriptionEn ?? list[idx].descriptionEn ?? '').trim(),
       category: payload.category || list[idx].category,
       image: payload.image || list[idx].image,
       tags: Array.isArray(payload.tags) ? payload.tags : list[idx].tags || [],

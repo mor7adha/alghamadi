@@ -207,6 +207,21 @@
               <textarea id="prod-desc" rows="3" required placeholder="اكتب مواصفات المنتج، المقاس، السماكة، أو الاستخدام..." class="w-full bg-soft border border-stainless rounded-xl px-4 py-2.5 text-sm resize-none focus:outline-none focus:bg-white focus:border-charcoal transition"></textarea>
             </div>
 
+            <!-- Optional English Fields -->
+            <details class="rounded-2xl border border-stainless bg-soft/40 p-3.5">
+              <summary class="cursor-pointer text-xs font-medium text-charcoal">إضافة ترجمة إنجليزية للمنتج <span class="text-steel font-normal">(اختياري)</span></summary>
+              <div class="space-y-3 mt-3">
+                <div>
+                  <label for="prod-name-en" class="block text-[11px] font-medium text-steel mb-1">اسم المنتج بالإنجليزية (English Name)</label>
+                  <input id="prod-name-en" type="text" dir="ltr" placeholder="e.g. Commercial Stainless Stock Pot 60L" class="w-full bg-white border border-stainless rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-charcoal transition" />
+                </div>
+                <div>
+                  <label for="prod-desc-en" class="block text-[11px] font-medium text-steel mb-1">الوصف بالإنجليزية (English Description)</label>
+                  <textarea id="prod-desc-en" rows="2" dir="ltr" placeholder="Heavy-duty 304 stainless steel stock pot for restaurants..." class="w-full bg-white border border-stainless rounded-xl px-3.5 py-2 text-xs resize-none focus:outline-none focus:border-charcoal transition"></textarea>
+                </div>
+              </div>
+            </details>
+
             <!-- Optional Tags -->
             <div>
               <label for="prod-tags" class="block text-xs font-medium text-charcoal mb-1.5">شارات مختصرة <span class="text-steel font-normal">(اختياري — افصل بفاصلة)</span></label>
@@ -496,9 +511,11 @@
       e.preventDefault();
       const editId = document.getElementById('edit-id').value;
       const name = document.getElementById('prod-name').value.trim();
+      const nameEn = document.getElementById('prod-name-en').value.trim();
       const price = document.getElementById('prod-price').value.trim();
       const category = document.getElementById('prod-category').value;
       const description = document.getElementById('prod-desc').value.trim();
+      const descriptionEn = document.getElementById('prod-desc-en').value.trim();
       const tags = parseTags(document.getElementById('prod-tags').value);
 
       if (!currentImageData) {
@@ -514,9 +531,11 @@
         if (editId) {
           await window.AlghamadiStore.updateProduct(Number(editId), {
             name,
+            nameEn,
             price,
             category,
             description,
+            descriptionEn,
             tags,
             image: currentImageData,
           });
@@ -524,9 +543,11 @@
         } else {
           await window.AlghamadiStore.addProduct({
             name,
+            nameEn,
             price,
             category,
             description,
+            descriptionEn,
             tags,
             image: currentImageData,
           });
@@ -547,9 +568,11 @@
       if (!p) return;
       document.getElementById('edit-id').value = p.id;
       document.getElementById('prod-name').value = p.name || '';
+      document.getElementById('prod-name-en').value = p.nameEn || '';
       document.getElementById('prod-price').value = p.price || '';
       document.getElementById('prod-category').value = p.category || 'ready';
       document.getElementById('prod-desc').value = p.description || '';
+      document.getElementById('prod-desc-en').value = p.descriptionEn || '';
       document.getElementById('prod-tags').value = Array.isArray(p.tags) ? p.tags.join('، ') : '';
       currentImageData = p.image || '';
       showImagePreview(currentImageData);

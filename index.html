@@ -14,6 +14,7 @@
   <!-- Canonical & Language -->
   <link rel="canonical" href="https://alghamdi.store/" />
   <link rel="alternate" hreflang="ar-SA" href="https://alghamdi.store/" />
+  <link rel="alternate" hreflang="en" href="https://alghamdi.store/?lang=en" />
   <link rel="alternate" hreflang="x-default" href="https://alghamdi.store/" />
 
   <!-- Local Geo Signals (Jeddah, Saudi Arabia) -->
@@ -290,12 +291,17 @@
     #site-header.is-solid .brand-sub { color: #64748B; }
     #site-header .icon-btn { color: #fff; }
     #site-header.is-solid .icon-btn { color: #1C2228; }
+    #site-header .lang-btn { color: #fff; border-color: rgba(255,255,255,0.28); }
+    #site-header .lang-btn:hover { background: rgba(255,255,255,0.12); }
+    #site-header.is-solid .lang-btn { color: #1C2228; border-color: rgba(28,34,40,0.16); }
+    #site-header.is-solid .lang-btn:hover { background: #F4F6F8; }
 
     .zoom { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
     .group:hover .zoom { transform: scale(1.05); }
 
     #cart-panel { transition: transform .3s cubic-bezier(.2,.8,.2,1); }
     .drawer-closed #cart-panel { transform: translateX(-100%); }
+    html[dir="ltr"] .drawer-closed #cart-panel { transform: translateX(100%); }
     .drawer-open #cart-panel { transform: translateX(0); }
 
     .no-bar::-webkit-scrollbar { display: none; }
@@ -313,44 +319,47 @@
           <img src="assets/logo.png" alt="شعار مؤسسة علي يوسف الغامدي" class="w-full h-full object-contain" />
         </span>
         <span class="leading-tight">
-          <span class="brand-name block font-bold text-[15px]">علي يوسف الغامدي</span>
-          <span class="brand-sub block text-[11px]">للتجارة والستانلس ستيل</span>
+          <span data-i18n="brandName" class="brand-name block font-bold text-[15px]">علي يوسف الغامدي</span>
+          <span data-i18n="brandSub" class="brand-sub block text-[11px]">للتجارة والستانلس ستيل</span>
         </span>
       </a>
 
       <nav class="hidden lg:flex items-center gap-8 text-[14px]">
-        <a href="#categories" class="nav-link transition underline underline-offset-8 decoration-1">الأقسام</a>
-        <a href="#products" class="nav-link transition">المنتجات</a>
-        <a href="#custom" class="nav-link transition">التفصيل</a>
-        <a href="#steps" class="nav-link transition">خطوات العمل</a>
-        <a href="#contact" class="nav-link transition">تواصل معنا</a>
+        <a href="#categories" data-i18n="navCategories" class="nav-link transition underline underline-offset-8 decoration-1">الأقسام</a>
+        <a href="#products" data-i18n="navProducts" class="nav-link transition">المنتجات</a>
+        <a href="#custom" data-i18n="navCustom" class="nav-link transition">التفصيل</a>
+        <a href="#steps" data-i18n="navSteps" class="nav-link transition">خطوات العمل</a>
+        <a href="#contact" data-i18n="navContact" class="nav-link transition">تواصل معنا</a>
       </nav>
 
-      <div class="flex items-center gap-3 sm:gap-4 shrink-0">
-        <a href="tel:0569164589" class="icon-btn hidden sm:flex w-10 h-10 items-center justify-center rounded-full hover:bg-white/10 transition" aria-label="اتصال">
+      <div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+        <button type="button" onclick="window.AlghamadiI18n.toggleLang()" data-i18n-aria="langSwitchLabel" aria-label="Switch to English" class="lang-btn border text-xs font-semibold px-3 py-1.5 rounded-full transition">
+          <span data-i18n="langSwitch">EN</span>
+        </button>
+        <a href="tel:0569164589" data-i18n-aria="callLabel" class="icon-btn hidden sm:flex w-10 h-10 items-center justify-center rounded-full hover:bg-white/10 transition" aria-label="اتصال">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.68l1.5 4.5a1 1 0 01-.5 1.2l-2.26 1.13a11 11 0 005.52 5.52l1.13-2.26a1 1 0 011.21-.5l4.49 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z"/></svg>
         </a>
-        <button type="button" onclick="toggleCart(true)" class="icon-btn relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10 transition" aria-label="سلة الطلبات">
+        <button type="button" onclick="toggleCart(true)" data-i18n-aria="cartLabel" class="icon-btn relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10 transition" aria-label="سلة الطلبات">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.3 2.3c-.63.63-.18 1.7.7 1.7H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
           <span id="cart-count" class="absolute -top-0.5 -left-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-white text-charcoal text-[10px] font-bold flex items-center justify-center ring-2 ring-charcoal/10">0</span>
         </button>
         <a href="https://wa.me/966569164589" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-2 bg-burgundy hover:bg-burgundyDark text-white text-[13px] font-medium px-5 py-2.5 rounded-full transition">
-          <span>واتساب</span>
+          <span data-i18n="whatsappBtn">واتساب</span>
           <span dir="ltr" class="opacity-80">0569164589</span>
         </a>
-        <button type="button" onclick="toggleMenu()" class="icon-btn lg:hidden w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10" aria-label="القائمة">
+        <button type="button" onclick="toggleMenu()" data-i18n-aria="menuLabel" class="icon-btn lg:hidden w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10" aria-label="القائمة">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
 
     <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-stainless px-5 py-4 space-y-1 shadow-lg">
-      <a href="#categories" onclick="toggleMenu()" class="block py-2.5 text-sm font-medium">الأقسام</a>
-      <a href="#products" onclick="toggleMenu()" class="block py-2.5 text-sm font-medium">المنتجات</a>
-      <a href="#custom" onclick="toggleMenu()" class="block py-2.5 text-sm font-medium">التفصيل</a>
-      <a href="#steps" onclick="toggleMenu()" class="block py-2.5 text-sm font-medium">خطوات العمل</a>
-      <a href="#contact" onclick="toggleMenu()" class="block py-2.5 text-sm font-medium">تواصل معنا</a>
-      <a href="https://wa.me/966569164589" target="_blank" rel="noopener" class="block mt-2 text-center bg-burgundy text-white text-sm font-medium py-3 rounded-full">واتساب <span dir="ltr">0569164589</span></a>
+      <a href="#categories" onclick="toggleMenu()" data-i18n="navCategories" class="block py-2.5 text-sm font-medium">الأقسام</a>
+      <a href="#products" onclick="toggleMenu()" data-i18n="navProducts" class="block py-2.5 text-sm font-medium">المنتجات</a>
+      <a href="#custom" onclick="toggleMenu()" data-i18n="navCustom" class="block py-2.5 text-sm font-medium">التفصيل</a>
+      <a href="#steps" onclick="toggleMenu()" data-i18n="navSteps" class="block py-2.5 text-sm font-medium">خطوات العمل</a>
+      <a href="#contact" onclick="toggleMenu()" data-i18n="navContact" class="block py-2.5 text-sm font-medium">تواصل معنا</a>
+      <a href="https://wa.me/966569164589" target="_blank" rel="noopener" class="block mt-2 text-center bg-burgundy text-white text-sm font-medium py-3 rounded-full"><span data-i18n="whatsappBtn">واتساب</span> <span dir="ltr">0569164589</span></a>
     </div>
   </header>
 
@@ -358,31 +367,31 @@
 
     <!-- ================= HERO (full-bleed dark photo) ================= -->
     <section class="relative min-h-[680px] lg:min-h-[760px] flex flex-col justify-end overflow-hidden bg-charcoal">
-      <img src="assets/hero-dark.jpg" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='assets/hero-kitchen.jpg';" alt="مطبخ مطعم مجهز بالستانلس ستيل المصقول — مؤسسة علي يوسف الغامدي للتجارة جدة" class="absolute inset-0 w-full h-full object-cover object-center" style="transform:scaleX(-1)" />
-      <!-- gradient: darker on the text side (right in RTL) -->
-      <div class="absolute inset-0 bg-gradient-to-l from-charcoal/80 via-charcoal/35 to-transparent"></div>
+      <img id="hero-bg-img" src="assets/hero-dark.jpg" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='assets/hero-kitchen.jpg';" alt="مطبخ مطعم مجهز بالستانلس ستيل المصقول — مؤسسة علي يوسف الغامدي للتجارة جدة" class="absolute inset-0 w-full h-full object-cover object-center" style="transform:scaleX(-1)" />
+      <!-- gradient: darker on the text side -->
+      <div id="hero-side-grad" class="absolute inset-0 bg-gradient-to-l from-charcoal/80 via-charcoal/35 to-transparent"></div>
       <div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-transparent to-charcoal/50"></div>
 
       <div class="relative max-w-7xl mx-auto w-full px-5 lg:px-8 pt-36 pb-10 lg:pb-14">
         <div class="max-w-2xl">
           <span class="inline-flex items-center gap-2 text-[11px] tracking-[0.18em] text-white/70 mb-6">
             <span class="w-1.5 h-1.5 rounded-full bg-white/60"></span>
-            جملة · تجزئة · تفصيل
+            <span data-i18n="heroEyebrow">جملة · تجزئة · تفصيل</span>
             <span class="w-1.5 h-1.5 rounded-full bg-[#9fb3c8]"></span>
           </span>
-          <h1 class="text-white font-semibold text-[36px] sm:text-[48px] lg:text-[58px] leading-[1.18] mb-6">
+          <h1 data-i18n="heroTitle" class="text-white font-semibold text-[36px] sm:text-[48px] lg:text-[58px] leading-[1.18] mb-6">
             شريكك المتكامل لتجهيز المطاعم والمطابخ وتفصيل الستانلس ستيل
           </h1>
-          <p class="text-white/75 text-[15px] sm:text-base leading-relaxed max-w-md mb-9">
+          <p data-i18n="heroDesc" class="text-white/75 text-[15px] sm:text-base leading-relaxed max-w-md mb-9">
             أدوات ومعدات جاهزة، وتصنيع دقيق لجميع أعمال الفولاذ حسب المقاس — من جدة.
           </p>
           <div class="flex flex-wrap items-center gap-3">
-            <a href="#custom" class="inline-flex items-center gap-2 bg-burgundy hover:bg-burgundyDark text-white text-sm font-medium px-7 py-4 rounded-full transition">
+            <a href="#custom" data-i18n="heroCtaQuote" class="inline-flex items-center gap-2 bg-burgundy hover:bg-burgundyDark text-white text-sm font-medium px-7 py-4 rounded-full transition">
               اطلب تفصيل أو عرض سعر
             </a>
             <a href="#products" class="inline-flex items-center gap-2.5 border border-white/30 hover:bg-white/10 text-white text-sm font-medium px-7 py-4 rounded-full transition">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.3 2.3c-.63.63-.18 1.7.7 1.7H17"/></svg>
-              تصفح المنتجات
+              <span data-i18n="heroCtaBrowse">تصفح المنتجات</span>
             </a>
           </div>
         </div>
@@ -394,8 +403,8 @@
               <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20L20 4M8 4H4v4M16 20h4v-4"/></svg>
             </span>
             <div>
-              <span class="block text-white text-[15px] font-medium">تفصيل بمقاسات دقيقة</span>
-              <span class="block text-white/60 text-xs mt-0.5">حسب مساحة مطبخك</span>
+              <span data-i18n="glass1Title" class="block text-white text-[15px] font-medium">تفصيل بمقاسات دقيقة</span>
+              <span data-i18n="glass1Sub" class="block text-white/60 text-xs mt-0.5">حسب مساحة مطبخك</span>
             </div>
           </div>
           <div class="glass rounded-2xl px-5 py-4 flex items-center gap-4">
@@ -403,8 +412,8 @@
               <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.6-4A12 12 0 0112 3a12 12 0 01-8.6 3A12 12 0 003 9c0 5.6 3.8 10.3 9 11.6 5.2-1.3 9-6 9-11.6 0-1-.1-2-.4-3z"/></svg>
             </span>
             <div>
-              <span class="block text-white text-[15px] font-medium">جودة فولاذ عالية</span>
-              <span class="block text-white/60 text-xs mt-0.5">مقاوم للصدأ والحرارة</span>
+              <span data-i18n="glass2Title" class="block text-white text-[15px] font-medium">جودة فولاذ عالية</span>
+              <span data-i18n="glass2Sub" class="block text-white/60 text-xs mt-0.5">مقاوم للصدأ والحرارة</span>
             </div>
           </div>
           <div class="glass rounded-2xl px-5 py-4 flex items-center gap-4">
@@ -412,8 +421,8 @@
               <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
             </span>
             <div>
-              <span class="block text-white text-[15px] font-medium">جملة وتجزئة</span>
-              <span class="block text-white/60 text-xs mt-0.5">للمطاعم والفنادق والأفراد</span>
+              <span data-i18n="glass3Title" class="block text-white text-[15px] font-medium">جملة وتجزئة</span>
+              <span data-i18n="glass3Sub" class="block text-white/60 text-xs mt-0.5">للمطاعم والفنادق والأفراد</span>
             </div>
           </div>
         </div>
@@ -425,12 +434,12 @@
       <div class="max-w-7xl mx-auto px-5 lg:px-8">
         <div class="flex items-end justify-between gap-6 mb-9">
           <div>
-            <span class="block text-[11px] tracking-[0.18em] text-steel mb-3">الأقسام</span>
-            <h2 class="text-[26px] sm:text-[32px] font-medium leading-snug">اختر ما يناسب<br class="hidden sm:block" /> مطبخك أو مطعمك</h2>
+            <span data-i18n="catEyebrow" class="block text-[11px] tracking-[0.18em] text-steel mb-3">الأقسام</span>
+            <h2 data-i18n-html="catTitleHtml" class="text-[26px] sm:text-[32px] font-medium leading-snug">اختر ما يناسب<br class="hidden sm:block" /> مطبخك أو مطعمك</h2>
           </div>
           <a href="#products" class="shrink-0 inline-flex items-center gap-3 border border-charcoal/15 hover:border-charcoal/40 bg-white text-sm px-5 py-3 rounded-full transition">
-            كل المنتجات
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7 7-7M3 12h18"/></svg>
+            <span data-i18n="catAllBtn">كل المنتجات</span>
+            <svg class="dir-arrow w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7 7-7M3 12h18"/></svg>
           </a>
         </div>
 
@@ -440,11 +449,11 @@
             <div class="aspect-square rounded-xl overflow-hidden mb-4">
               <img src="assets/mosaic-tables.jpg" alt="طاولات عمل" class="zoom w-full h-full object-cover" style="object-position:70% center" />
             </div>
-            <span class="px-2 text-[15px] font-medium mb-3">طاولات عمل</span>
+            <span data-i18n="cat1Title" class="px-2 text-[15px] font-medium mb-3">طاولات عمل</span>
             <div class="px-2 flex items-center justify-between text-xs text-steel">
-              <span>تفصيل حسب المقاس</span>
+              <span data-i18n="catSubCustom">تفصيل حسب المقاس</span>
               <span class="w-7 h-7 rounded-full bg-white flex items-center justify-center text-charcoal group-hover:bg-burgundy group-hover:text-white transition">
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7 7-7M3 12h18"/></svg>
+                <svg class="dir-arrow w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7 7-7M3 12h18"/></svg>
               </span>
             </div>
           </a>
@@ -452,11 +461,11 @@
             <div class="aspect-square rounded-xl overflow-hidden mb-4">
               <img src="assets/cat-sinks.jpg" alt="مغاسل وأحواض" class="zoom w-full h-full object-cover" />
             </div>
-            <span class="px-2 text-[15px] font-medium mb-3">مغاسل وأحواض</span>
+            <span data-i18n="cat2Title" class="px-2 text-[15px] font-medium mb-3">مغاسل وأحواض</span>
             <div class="px-2 flex items-center justify-between text-xs text-steel">
-              <span>تفصيل حسب المقاس</span>
+              <span data-i18n="catSubCustom">تفصيل حسب المقاس</span>
               <span class="w-7 h-7 rounded-full bg-white flex items-center justify-center text-charcoal group-hover:bg-burgundy group-hover:text-white transition">
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7 7-7M3 12h18"/></svg>
+                <svg class="dir-arrow w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7 7-7M3 12h18"/></svg>
               </span>
             </div>
           </a>
@@ -464,11 +473,11 @@
             <div class="aspect-square rounded-xl overflow-hidden mb-4">
               <img src="assets/cat-shelves.jpg" alt="أرفف ووحدات تخزين" class="zoom w-full h-full object-cover" />
             </div>
-            <span class="px-2 text-[15px] font-medium mb-3">أرفف ووحدات تخزين</span>
+            <span data-i18n="cat3Title" class="px-2 text-[15px] font-medium mb-3">أرفف ووحدات تخزين</span>
             <div class="px-2 flex items-center justify-between text-xs text-steel">
-              <span>تفصيل حسب المقاس</span>
+              <span data-i18n="catSubCustom">تفصيل حسب المقاس</span>
               <span class="w-7 h-7 rounded-full bg-white flex items-center justify-center text-charcoal group-hover:bg-burgundy group-hover:text-white transition">
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7 7-7M3 12h18"/></svg>
+                <svg class="dir-arrow w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7 7-7M3 12h18"/></svg>
               </span>
             </div>
           </a>
@@ -476,11 +485,11 @@
             <div class="aspect-square rounded-xl overflow-hidden mb-4">
               <img src="assets/mosaic-cookware.jpg" alt="قدور وصاجات" class="zoom w-full h-full object-cover" style="object-position:68% center" />
             </div>
-            <span class="px-2 text-[15px] font-medium mb-3">قدور وصاجات</span>
+            <span data-i18n="cat4Title" class="px-2 text-[15px] font-medium mb-3">قدور وصاجات</span>
             <div class="px-2 flex items-center justify-between text-xs text-steel">
-              <span>جملة وتجزئة</span>
+              <span data-i18n="catSubReady">جملة وتجزئة</span>
               <span class="w-7 h-7 rounded-full bg-white flex items-center justify-center text-charcoal group-hover:bg-burgundy group-hover:text-white transition">
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7 7-7M3 12h18"/></svg>
+                <svg class="dir-arrow w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7 7-7M3 12h18"/></svg>
               </span>
             </div>
           </a>
@@ -488,11 +497,11 @@
             <div class="aspect-square rounded-xl overflow-hidden mb-4">
               <img src="assets/cat-buffet.jpg" alt="ضيافة وبوفيهات" class="zoom w-full h-full object-cover" />
             </div>
-            <span class="px-2 text-[15px] font-medium mb-3">ضيافة وبوفيهات</span>
+            <span data-i18n="cat5Title" class="px-2 text-[15px] font-medium mb-3">ضيافة وبوفيهات</span>
             <div class="px-2 flex items-center justify-between text-xs text-steel">
-              <span>جملة وتجزئة</span>
+              <span data-i18n="catSubReady">جملة وتجزئة</span>
               <span class="w-7 h-7 rounded-full bg-white flex items-center justify-center text-charcoal group-hover:bg-burgundy group-hover:text-white transition">
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7 7-7M3 12h18"/></svg>
+                <svg class="dir-arrow w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7 7-7M3 12h18"/></svg>
               </span>
             </div>
           </a>
@@ -505,13 +514,13 @@
       <div class="max-w-7xl mx-auto px-5 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-9">
           <div>
-            <span class="block text-[11px] tracking-[0.18em] text-steel mb-3">المتجر</span>
-            <h2 class="text-[26px] sm:text-[32px] font-medium">المنتجات والمعدات</h2>
+            <span data-i18n="storeEyebrow" class="block text-[11px] tracking-[0.18em] text-steel mb-3">المتجر</span>
+            <h2 data-i18n="storeTitle" class="text-[26px] sm:text-[32px] font-medium">المنتجات والمعدات</h2>
           </div>
           <div class="flex items-center gap-2 bg-white border border-charcoal/10 rounded-full p-1 self-start sm:self-auto">
-            <button type="button" data-filter="all" onclick="setCategory('all')" class="tab text-[13px] px-4 py-2 rounded-full transition bg-charcoal text-white">الكل</button>
-            <button type="button" data-filter="stainless" onclick="setCategory('stainless')" class="tab text-[13px] px-4 py-2 rounded-full transition text-charcoal hover:bg-soft">تفصيل ستانلس</button>
-            <button type="button" data-filter="ready" onclick="setCategory('ready')" class="tab text-[13px] px-4 py-2 rounded-full transition text-charcoal hover:bg-soft">معدات جاهزة</button>
+            <button type="button" data-filter="all" data-i18n="tabAll" onclick="setCategory('all')" class="tab text-[13px] px-4 py-2 rounded-full transition bg-charcoal text-white">الكل</button>
+            <button type="button" data-filter="stainless" data-i18n="tabStainless" onclick="setCategory('stainless')" class="tab text-[13px] px-4 py-2 rounded-full transition text-charcoal hover:bg-soft">تفصيل ستانلس</button>
+            <button type="button" data-filter="ready" data-i18n="tabReady" onclick="setCategory('ready')" class="tab text-[13px] px-4 py-2 rounded-full transition text-charcoal hover:bg-soft">معدات جاهزة</button>
           </div>
         </div>
 
@@ -558,29 +567,29 @@
           <div class="flex items-start gap-4">
             <svg class="w-8 h-8 text-steel shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.3"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.6-4A12 12 0 0112 3a12 12 0 01-8.6 3A12 12 0 003 9c0 5.6 3.8 10.3 9 11.6 5.2-1.3 9-6 9-11.6 0-1-.1-2-.4-3z"/></svg>
             <div>
-              <span class="block text-sm font-medium mb-1">جودة مضمونة</span>
-              <span class="block text-xs text-steel leading-relaxed">خامات ستانلس ستيل متينة وتشطيب نظيف.</span>
+              <span data-i18n="trust1Title" class="block text-sm font-medium mb-1">جودة مضمونة</span>
+              <span data-i18n="trust1Desc" class="block text-xs text-steel leading-relaxed">خامات ستانلس ستيل متينة وتشطيب نظيف.</span>
             </div>
           </div>
           <div class="flex items-start gap-4">
             <svg class="w-8 h-8 text-steel shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.3"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20L20 4M8 4H4v4M16 20h4v-4"/></svg>
             <div>
-              <span class="block text-sm font-medium mb-1">مقاسات حسب الطلب</span>
-              <span class="block text-xs text-steel leading-relaxed">نصنع القطعة على أبعاد مساحتك بالضبط.</span>
+              <span data-i18n="trust2Title" class="block text-sm font-medium mb-1">مقاسات حسب الطلب</span>
+              <span data-i18n="trust2Desc" class="block text-xs text-steel leading-relaxed">نصنع القطعة على أبعاد مساحتك بالضبط.</span>
             </div>
           </div>
           <div class="flex items-start gap-4">
             <svg class="w-8 h-8 text-steel shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.3"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.4-4 8-9 8a9.9 9.9 0 01-4.3-.95L3 20l1.4-3.7A7.6 7.6 0 013 12c0-4.4 4-8 9-8s9 3.6 9 8z"/></svg>
             <div>
-              <span class="block text-sm font-medium mb-1">رد سريع على الواتساب</span>
-              <span class="block text-xs text-steel leading-relaxed">عرض سعر واستفسارات على <span dir="ltr">0569164589</span>.</span>
+              <span data-i18n="trust3Title" class="block text-sm font-medium mb-1">رد سريع على الواتساب</span>
+              <span data-i18n-html="trust3DescHtml" class="block text-xs text-steel leading-relaxed">عرض سعر واستفسارات على <span dir="ltr">0569164589</span>.</span>
             </div>
           </div>
           <div class="flex items-start gap-4">
             <svg class="w-8 h-8 text-steel shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.3"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10m10 0H3m10 0h2m4 0h1a1 1 0 001-1v-3.6a1 1 0 00-.3-.7l-3.4-3.4a1 1 0 00-.7-.3H15v8m4 0a2 2 0 11-4 0m4 0a2 2 0 10-4 0M7 16a2 2 0 11-4 0"/></svg>
             <div>
-              <span class="block text-sm font-medium mb-1">تسليم وتركيب</span>
-              <span class="block text-xs text-steel leading-relaxed">نسلّم ونركّب القطع جاهزة للاستخدام.</span>
+              <span data-i18n="trust4Title" class="block text-sm font-medium mb-1">تسليم وتركيب</span>
+              <span data-i18n="trust4Desc" class="block text-xs text-steel leading-relaxed">نسلّم ونركّب القطع جاهزة للاستخدام.</span>
             </div>
           </div>
         </div>
@@ -593,13 +602,13 @@
         <div class="bg-charcoal rounded-3xl overflow-hidden grid lg:grid-cols-12">
           <div class="lg:col-span-7 relative min-h-[300px] sm:min-h-[420px]">
             <img src="assets/blueprint-split.jpg" alt="من المخطط إلى التصنيع" class="absolute inset-0 w-full h-full object-cover" />
-            <span class="absolute top-5 right-5 glass text-white text-xs px-3.5 py-1.5 rounded-full">التصنيع الفعلي</span>
-            <span class="absolute top-5 left-5 glass text-white text-xs px-3.5 py-1.5 rounded-full">المخطط والمقاسات</span>
+            <span data-i18n="bpReal" class="absolute top-5 right-5 glass text-white text-xs px-3.5 py-1.5 rounded-full">التصنيع الفعلي</span>
+            <span data-i18n="bpDraw" class="absolute top-5 left-5 glass text-white text-xs px-3.5 py-1.5 rounded-full">المخطط والمقاسات</span>
           </div>
           <div class="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-center">
-            <span class="block text-[11px] tracking-[0.18em] text-white/50 mb-3">تفصيل حسب الطلب</span>
-            <h2 class="text-white text-[26px] sm:text-[30px] font-medium leading-snug mb-2">من المخطط إلى التسليم</h2>
-            <p class="text-white/60 text-sm mb-7">أرسل المقاسات وسيصلك عرض السعر على الواتساب.</p>
+            <span data-i18n="customEyebrow" class="block text-[11px] tracking-[0.18em] text-white/50 mb-3">تفصيل حسب الطلب</span>
+            <h2 data-i18n="customTitle" class="text-white text-[26px] sm:text-[30px] font-medium leading-snug mb-2">من المخطط إلى التسليم</h2>
+            <p data-i18n="customDesc" class="text-white/60 text-sm mb-7">أرسل المقاسات وسيصلك عرض السعر على الواتساب.</p>
 
             <form onsubmit="sendCustomOrder(event)" class="space-y-3">
               <select id="custom-type" class="w-full bg-white/5 border border-white/15 text-white text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-white/40">
@@ -609,9 +618,9 @@
                 <option class="text-charcoal" value="تجهيز مطبخ مطعم كامل">تجهيز مطبخ مطعم كامل</option>
                 <option class="text-charcoal" value="تفصيل خاص آخر">تفصيل خاص آخر</option>
               </select>
-              <textarea id="custom-details" rows="3" required placeholder="المقاسات والتفاصيل — مثال: 200 × 70 × 85 سم مع رف سفلي" class="w-full bg-white/5 border border-white/15 text-white placeholder:text-white/40 text-sm rounded-xl px-4 py-3 resize-none focus:outline-none focus:border-white/40"></textarea>
-              <input id="custom-name" type="text" placeholder="الاسم أو اسم المطعم (اختياري)" class="w-full bg-white/5 border border-white/15 text-white placeholder:text-white/40 text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-white/40" />
-              <button type="submit" class="w-full bg-burgundy hover:bg-burgundyDark text-white text-sm font-medium py-3.5 rounded-full transition">إرسال الطلب عبر واتساب</button>
+              <textarea id="custom-details" rows="3" required data-i18n-ph="customDetailsPh" placeholder="المقاسات والتفاصيل — مثال: 200 × 70 × 85 سم مع رف سفلي" class="w-full bg-white/5 border border-white/15 text-white placeholder:text-white/40 text-sm rounded-xl px-4 py-3 resize-none focus:outline-none focus:border-white/40"></textarea>
+              <input id="custom-name" type="text" data-i18n-ph="customNamePh" placeholder="الاسم أو اسم المطعم (اختياري)" class="w-full bg-white/5 border border-white/15 text-white placeholder:text-white/40 text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-white/40" />
+              <button type="submit" data-i18n="customSubmit" class="w-full bg-burgundy hover:bg-burgundyDark text-white text-sm font-medium py-3.5 rounded-full transition">إرسال الطلب عبر واتساب</button>
             </form>
           </div>
         </div>
@@ -621,28 +630,28 @@
     <!-- ================= STEPS ================= -->
     <section id="steps" class="pb-16 lg:pb-20">
       <div class="max-w-7xl mx-auto px-5 lg:px-8">
-        <span class="block text-[11px] tracking-[0.18em] text-steel mb-3">خطوات العمل</span>
-        <h2 class="text-[26px] sm:text-[32px] font-medium mb-9">أربع خطوات بسيطة</h2>
+        <span data-i18n="stepsEyebrow" class="block text-[11px] tracking-[0.18em] text-steel mb-3">خطوات العمل</span>
+        <h2 data-i18n="stepsTitle" class="text-[26px] sm:text-[32px] font-medium mb-9">أربع خطوات بسيطة</h2>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-white border border-charcoal/[0.06] rounded-2xl p-6">
             <span class="w-10 h-10 rounded-full bg-burgundy text-white text-sm font-semibold flex items-center justify-center mb-5">1</span>
-            <span class="block text-base font-medium mb-1">تواصل</span>
-            <span class="block text-xs text-steel">واتساب أو اتصال أو زيارة المحل.</span>
+            <span data-i18n="step1Title" class="block text-base font-medium mb-1">تواصل</span>
+            <span data-i18n="step1Desc" class="block text-xs text-steel">واتساب أو اتصال أو زيارة المحل.</span>
           </div>
           <div class="bg-white border border-charcoal/[0.06] rounded-2xl p-6">
             <span class="w-10 h-10 rounded-full bg-soft text-charcoal text-sm font-semibold flex items-center justify-center mb-5">2</span>
-            <span class="block text-base font-medium mb-1">رفع المقاسات</span>
-            <span class="block text-xs text-steel">نحدد الأبعاد والخامة ونرسل السعر.</span>
+            <span data-i18n="step2Title" class="block text-base font-medium mb-1">رفع المقاسات</span>
+            <span data-i18n="step2Desc" class="block text-xs text-steel">نحدد الأبعاد والخامة ونرسل السعر.</span>
           </div>
           <div class="bg-white border border-charcoal/[0.06] rounded-2xl p-6">
             <span class="w-10 h-10 rounded-full bg-soft text-charcoal text-sm font-semibold flex items-center justify-center mb-5">3</span>
-            <span class="block text-base font-medium mb-1">التصنيع والتجهيز</span>
-            <span class="block text-xs text-steel">تنفيذ دقيق وتشطيب ستانلس نظيف.</span>
+            <span data-i18n="step3Title" class="block text-base font-medium mb-1">التصنيع والتجهيز</span>
+            <span data-i18n="step3Desc" class="block text-xs text-steel">تنفيذ دقيق وتشطيب ستانلس نظيف.</span>
           </div>
           <div class="bg-white border border-charcoal/[0.06] rounded-2xl p-6">
             <span class="w-10 h-10 rounded-full bg-soft text-charcoal text-sm font-semibold flex items-center justify-center mb-5">4</span>
-            <span class="block text-base font-medium mb-1">التسليم والتركيب</span>
-            <span class="block text-xs text-steel">جاهز للاستخدام مباشرة.</span>
+            <span data-i18n="step4Title" class="block text-base font-medium mb-1">التسليم والتركيب</span>
+            <span data-i18n="step4Desc" class="block text-xs text-steel">جاهز للاستخدام مباشرة.</span>
           </div>
         </div>
       </div>
@@ -651,55 +660,55 @@
     <!-- ================= FAQ (SEO & GEO) ================= -->
     <section id="faq" class="pb-16 lg:pb-20">
       <div class="max-w-7xl mx-auto px-5 lg:px-8">
-        <span class="block text-[11px] tracking-[0.18em] text-steel mb-3">الأسئلة الشائعة</span>
-        <h2 class="text-[26px] sm:text-[32px] font-medium mb-9">كل ما تحتاج معرفته عن التفصيل والتجهيز</h2>
+        <span data-i18n="faqEyebrow" class="block text-[11px] tracking-[0.18em] text-steel mb-3">الأسئلة الشائعة</span>
+        <h2 data-i18n="faqTitle" class="text-[26px] sm:text-[32px] font-medium mb-9">كل ما تحتاج معرفته عن التفصيل والتجهيز</h2>
         <div class="grid md:grid-cols-2 gap-4">
           <details class="group bg-white border border-charcoal/[0.06] rounded-2xl p-6" open>
             <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-[15px] font-medium">
-              <span>هل تقومون بتفصيل أعمال الستانلس ستيل (الاستيل) حسب المقاس في جدة؟</span>
+              <span data-i18n="faq1Q">هل تقومون بتفصيل أعمال الستانلس ستيل (الاستيل) حسب المقاس في جدة؟</span>
               <span class="w-7 h-7 rounded-full bg-soft flex items-center justify-center text-charcoal shrink-0 transition group-open:rotate-45">+</span>
             </summary>
-            <p class="text-xs sm:text-[13px] text-steel leading-relaxed mt-3.5">نعم، في مؤسسة علي يوسف الغامدي للتجارة نفصّل جميع أعمال الفولاذ والستانلس ستيل حسب المقاس المطلوب بدقة عالية، بما يشمل طاولات العمل والتحضير، مغاسل وأحواض المطاعم، أرفف ووحدات التخزين، وتجهيز المطابخ التجارية الكاملة في جدة ومختلف مناطق المملكة.</p>
+            <p data-i18n="faq1A" class="text-xs sm:text-[13px] text-steel leading-relaxed mt-3.5">نعم، في مؤسسة علي يوسف الغامدي للتجارة نفصّل جميع أعمال الفولاذ والستانلس ستيل حسب المقاس المطلوب بدقة عالية، بما يشمل طاولات العمل والتحضير، مغاسل وأحواض المطاعم، أرفف ووحدات التخزين، وتجهيز المطابخ التجارية الكاملة في جدة ومختلف مناطق المملكة.</p>
           </details>
 
           <details class="group bg-white border border-charcoal/[0.06] rounded-2xl p-6">
             <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-[15px] font-medium">
-              <span>هل البيع لديكم بالجملة أم بالتجزئة؟</span>
+              <span data-i18n="faq2Q">هل البيع لديكم بالجملة أم بالتجزئة؟</span>
               <span class="w-7 h-7 rounded-full bg-soft flex items-center justify-center text-charcoal shrink-0 transition group-open:rotate-45">+</span>
             </summary>
-            <p class="text-xs sm:text-[13px] text-steel leading-relaxed mt-3.5">نوفر البيع بالجملة والتجزئة معاً؛ نخدم أصحاب المطاعم والكافيهات والفنادق والمطابخ المركزية والسحابية بأسعار الجملة وتجهيز المشاريع، كما نخدم الأفراد بالتجزئة في معرضنا بسوق التوفير بجدة.</p>
+            <p data-i18n="faq2A" class="text-xs sm:text-[13px] text-steel leading-relaxed mt-3.5">نوفر البيع بالجملة والتجزئة معاً؛ نخدم أصحاب المطاعم والكافيهات والفنادق والمطابخ المركزية والسحابية بأسعار الجملة وتجهيز المشاريع، كما نخدم الأفراد بالتجزئة في معرضنا بسوق التوفير بجدة.</p>
           </details>
 
           <details class="group bg-white border border-charcoal/[0.06] rounded-2xl p-6">
             <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-[15px] font-medium">
-              <span>ما نوع الستانلس ستيل المستخدم في طاولات ومغاسل المطاعم؟</span>
+              <span data-i18n="faq3Q">ما نوع الستانلس ستيل المستخدم في طاولات ومغاسل المطاعم؟</span>
               <span class="w-7 h-7 rounded-full bg-soft flex items-center justify-center text-charcoal shrink-0 transition group-open:rotate-45">+</span>
             </summary>
-            <p class="text-xs sm:text-[13px] text-steel leading-relaxed mt-3.5">نستخدم خامات ستانلس ستيل 304 الغذائي المقاوم للصدأ والرطوبة والحرارة العالية، مع لحام نظيف وزوايا دقيقة وتشطيب مصقول يسهل تنظيفه ويتحمل ضغط العمل اليومي في المطابخ التجارية.</p>
+            <p data-i18n="faq3A" class="text-xs sm:text-[13px] text-steel leading-relaxed mt-3.5">نستخدم خامات ستانلس ستيل 304 الغذائي المقاوم للصدأ والرطوبة والحرارة العالية، مع لحام نظيف وزوايا دقيقة وتشطيب مصقول يسهل تنظيفه ويتحمل ضغط العمل اليومي في المطابخ التجارية.</p>
           </details>
 
           <details class="group bg-white border border-charcoal/[0.06] rounded-2xl p-6">
             <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-[15px] font-medium">
-              <span>أين يقع موقع مؤسسة علي يوسف الغامدي للتجارة في جدة؟</span>
+              <span data-i18n="faq4Q">أين يقع موقع مؤسسة علي يوسف الغامدي للتجارة في جدة؟</span>
               <span class="w-7 h-7 rounded-full bg-soft flex items-center justify-center text-charcoal shrink-0 transition group-open:rotate-45">+</span>
             </summary>
-            <p class="text-xs sm:text-[13px] text-steel leading-relaxed mt-3.5">يقع معرضنا في مدينة جدة، سوق التوفير، باب رقم (9)، محل رقم (29-31-159)، ويمكن الوصول إلينا مباشرة عبر خرائط جوجل أو التواصل على الجوال والواتساب <span dir="ltr" class="font-medium text-charcoal">0569164589</span>.</p>
+            <p data-i18n-html="faq4AHtml" class="text-xs sm:text-[13px] text-steel leading-relaxed mt-3.5">يقع معرضنا في مدينة جدة، سوق التوفير، باب رقم (9)، محل رقم (29-31-159)، ويمكن الوصول إلينا مباشرة عبر خرائط جوجل أو التواصل على الجوال والواتساب <span dir="ltr" class="font-medium text-charcoal">0569164589</span>.</p>
           </details>
 
           <details class="group bg-white border border-charcoal/[0.06] rounded-2xl p-6">
             <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-[15px] font-medium">
-              <span>كيف أطلب تفصيل ستانلس ستيل أو عرض سعر لتجهيز مطعم؟</span>
+              <span data-i18n="faq5Q">كيف أطلب تفصيل ستانلس ستيل أو عرض سعر لتجهيز مطعم؟</span>
               <span class="w-7 h-7 rounded-full bg-soft flex items-center justify-center text-charcoal shrink-0 transition group-open:rotate-45">+</span>
             </summary>
-            <p class="text-xs sm:text-[13px] text-steel leading-relaxed mt-3.5">يمكنك التواصل معنا مباشرة عبر الواتساب على الرقم <span dir="ltr" class="font-medium text-charcoal">0569164589</span> أو عبر نموذج طلب التفصيل في الموقع؛ أرسل لنا نوع القطعة والمقاسات التقريبية وسنحدد المواصفات والسعر ثم نبدأ التصنيع حتى التسليم والتركيب.</p>
+            <p data-i18n-html="faq5AHtml" class="text-xs sm:text-[13px] text-steel leading-relaxed mt-3.5">يمكنك التواصل معنا مباشرة عبر الواتساب على الرقم <span dir="ltr" class="font-medium text-charcoal">0569164589</span> أو عبر نموذج طلب التفصيل في الموقع؛ أرسل لنا نوع القطعة والمقاسات التقريبية وسنحدد المواصفات والسعر ثم نبدأ التصنيع حتى التسليم والتركيب.</p>
           </details>
 
           <details class="group bg-white border border-charcoal/[0.06] rounded-2xl p-6">
             <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-[15px] font-medium">
-              <span>هل توفرون أدوات المطبخ ومعدات البوفيهات والضيافة الجاهزة؟</span>
+              <span data-i18n="faq6Q">هل توفرون أدوات المطبخ ومعدات البوفيهات والضيافة الجاهزة؟</span>
               <span class="w-7 h-7 rounded-full bg-soft flex items-center justify-center text-charcoal shrink-0 transition group-open:rotate-45">+</span>
             </summary>
-            <p class="text-xs sm:text-[13px] text-steel leading-relaxed mt-3.5">نعم، بالإضافة إلى قسم التفصيل، نوفر تشكيلة واسعة من أدوات المطبخ ومعدات المطاعم الجاهزة مثل القدور الثقيلة، صاجات الطبخ والشواء، صواني التقديم، وسخانات ومعدات البوفيهات والضيافة.</p>
+            <p data-i18n="faq6A" class="text-xs sm:text-[13px] text-steel leading-relaxed mt-3.5">نعم، بالإضافة إلى قسم التفصيل، نوفر تشكيلة واسعة من أدوات المطبخ ومعدات المطاعم الجاهزة مثل القدور الثقيلة، صاجات الطبخ والشواء، صواني التقديم، وسخانات ومعدات البوفيهات والضيافة.</p>
           </details>
         </div>
       </div>
@@ -711,15 +720,15 @@
         <div class="bg-white border border-charcoal/[0.06] rounded-3xl overflow-hidden grid lg:grid-cols-12">
           <div class="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between gap-8">
             <div>
-              <span class="block text-[11px] tracking-[0.18em] text-steel mb-3">تواصل معنا</span>
-              <h2 class="text-[26px] sm:text-[30px] font-medium leading-snug mb-7">جاهزين نجهّز مطبخك</h2>
+              <span data-i18n="contactEyebrow" class="block text-[11px] tracking-[0.18em] text-steel mb-3">تواصل معنا</span>
+              <h2 data-i18n="contactTitle" class="text-[26px] sm:text-[30px] font-medium leading-snug mb-7">جاهزين نجهّز مطبخك</h2>
               <div class="space-y-5">
                 <div class="flex items-center gap-4">
                   <span class="w-11 h-11 rounded-full bg-soft flex items-center justify-center text-charcoal shrink-0">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.68l1.5 4.5a1 1 0 01-.5 1.2l-2.26 1.13a11 11 0 005.52 5.52l1.13-2.26a1 1 0 011.21-.5l4.49 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z"/></svg>
                   </span>
                   <div>
-                    <span class="block text-xs text-steel">الجوال / واتساب</span>
+                    <span data-i18n="phoneLabel" class="block text-xs text-steel">الجوال / واتساب</span>
                     <a href="tel:0569164589" dir="ltr" class="text-lg font-semibold hover:text-burgundy transition">0569164589</a>
                   </div>
                 </div>
@@ -728,20 +737,20 @@
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M17.66 16.66L13.41 20.9a2 2 0 01-2.83 0l-4.24-4.24a8 8 0 1111.32 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                   </span>
                   <div>
-                    <span class="block text-xs text-steel">العنوان</span>
-                    <span class="block text-[15px] font-medium">جدة، سوق التوفير، باب رقم (9)، محل رقم (29-31-159)</span>
+                    <span data-i18n="addressLabel" class="block text-xs text-steel">العنوان</span>
+                    <span data-i18n="addressText" class="block text-[15px] font-medium">جدة، سوق التوفير، باب رقم (9)، محل رقم (29-31-159)</span>
                   </div>
                 </div>
               </div>
             </div>
             <div class="flex flex-wrap gap-3">
-              <a href="https://wa.me/966569164589" target="_blank" rel="noopener" class="bg-burgundy hover:bg-burgundyDark text-white text-sm font-medium px-6 py-3.5 rounded-full transition">محادثة واتساب</a>
-              <a href="tel:0569164589" class="bg-charcoal hover:bg-black text-white text-sm font-medium px-6 py-3.5 rounded-full transition">اتصال مباشر</a>
-              <a href="https://maps.app.goo.gl/n8cVT8x8JfW5TdUN7" target="_blank" rel="noopener" class="border border-charcoal/15 hover:border-charcoal/40 text-sm font-medium px-6 py-3.5 rounded-full transition">فتح الخريطة</a>
+              <a href="https://wa.me/966569164589" target="_blank" rel="noopener" data-i18n="btnWaChat" class="bg-burgundy hover:bg-burgundyDark text-white text-sm font-medium px-6 py-3.5 rounded-full transition">محادثة واتساب</a>
+              <a href="tel:0569164589" data-i18n="btnCall" class="bg-charcoal hover:bg-black text-white text-sm font-medium px-6 py-3.5 rounded-full transition">اتصال مباشر</a>
+              <a href="https://maps.app.goo.gl/n8cVT8x8JfW5TdUN7" target="_blank" rel="noopener" data-i18n="btnMap" class="border border-charcoal/15 hover:border-charcoal/40 text-sm font-medium px-6 py-3.5 rounded-full transition">فتح الخريطة</a>
             </div>
           </div>
           <div class="lg:col-span-7 min-h-[340px] bg-stainless">
-            <iframe title="موقع مؤسسة علي يوسف الغامدي للتجارة" src="https://maps.google.com/maps?q=21.4161875,39.2033125&hl=ar&z=17&output=embed" class="w-full h-full min-h-[340px] border-0 grayscale-[30%]" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe id="store-map-iframe" title="موقع مؤسسة علي يوسف الغامدي للتجارة" src="https://maps.google.com/maps?q=21.4161875,39.2033125&hl=ar&z=17&output=embed" class="w-full h-full min-h-[340px] border-0 grayscale-[30%]" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
         </div>
       </div>
@@ -753,14 +762,14 @@
     <div class="max-w-7xl mx-auto px-5 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-steel">
       <div class="flex items-center gap-3">
         <img src="assets/logo.png" alt="شعار المؤسسة" class="w-9 h-9 object-contain" />
-        <span><span class="text-charcoal font-medium">مؤسسة علي يوسف الغامدي للتجارة</span> — جدة، سوق التوفير، باب رقم (9)، محل رقم (29-31-159)</span>
+        <span><span data-i18n="footerBrand" class="text-charcoal font-medium">مؤسسة علي يوسف الغامدي للتجارة</span> — <span data-i18n="footerAddress">جدة، سوق التوفير، باب رقم (9)، محل رقم (29-31-159)</span></span>
       </div>
       <span>© 2026 · <a href="https://wa.me/966569164589" target="_blank" rel="noopener" dir="ltr" class="text-burgundy font-medium">0569164589</a></span>
     </div>
   </footer>
 
   <!-- Floating WhatsApp -->
-  <a href="https://wa.me/966569164589" target="_blank" rel="noopener" aria-label="واتساب" class="fixed bottom-5 left-5 z-30 w-14 h-14 rounded-full bg-burgundy hover:bg-burgundyDark text-white flex items-center justify-center shadow-lg shadow-burgundy/30 transition">
+  <a id="floating-wa" href="https://wa.me/966569164589" target="_blank" rel="noopener" data-i18n-aria="whatsappBtn" aria-label="واتساب" class="fixed bottom-5 left-5 z-30 w-14 h-14 rounded-full bg-burgundy hover:bg-burgundyDark text-white flex items-center justify-center shadow-lg shadow-burgundy/30 transition">
     <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.17-1.56-1.17-2.98 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .41-.07.64.49.24.57.82 1.99.89 2.13.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.66.78 1.95.92.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
   </a>
 
@@ -770,19 +779,20 @@
     <aside id="cart-panel" class="absolute top-0 left-0 bottom-0 w-full max-w-md bg-white flex flex-col">
       <div class="px-6 py-5 border-b border-stainless flex items-center justify-between">
         <div>
-          <h3 class="text-lg font-semibold">سلة الطلب (<span id="drawer-count">0</span>)</h3>
-          <span class="text-xs text-steel">تُرسل مباشرة عبر الواتساب</span>
+          <h3 class="text-lg font-semibold"><span data-i18n="cartTitlePrefix">سلة الطلب</span> (<span id="drawer-count">0</span>)</h3>
+          <span data-i18n="cartSubtitle" class="text-xs text-steel">تُرسل مباشرة عبر الواتساب</span>
         </div>
-        <button type="button" onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-soft hover:bg-stainless flex items-center justify-center" aria-label="إغلاق">✕</button>
+        <button type="button" onclick="toggleCart(false)" data-i18n-aria="closeLabel" class="w-9 h-9 rounded-full bg-soft hover:bg-stainless flex items-center justify-center" aria-label="إغلاق">✕</button>
       </div>
       <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
       <div class="p-5 border-t border-stainless space-y-2">
-        <button type="button" onclick="checkoutWhatsApp()" class="w-full bg-burgundy hover:bg-burgundyDark text-white text-sm font-medium py-3.5 rounded-full transition">إرسال الطلب عبر واتساب</button>
-        <button type="button" id="clear-cart-btn" onclick="clearCart()" class="hidden w-full text-xs text-steel hover:text-burgundy py-1">إفراغ السلة</button>
+        <button type="button" onclick="checkoutWhatsApp()" data-i18n="cartCheckout" class="w-full bg-burgundy hover:bg-burgundyDark text-white text-sm font-medium py-3.5 rounded-full transition">إرسال الطلب عبر واتساب</button>
+        <button type="button" id="clear-cart-btn" onclick="clearCart()" data-i18n="cartClear" class="hidden w-full text-xs text-steel hover:text-burgundy py-1">إفراغ السلة</button>
       </div>
     </aside>
   </div>
 
+  <script src="assets/i18n.js"></script>
   <script src="assets/store.js"></script>
   <script>
     const PHONE = '966569164589';
@@ -807,30 +817,35 @@
     }
 
     function renderProducts() {
+      const i18n = window.AlghamadiI18n;
+      const lang = i18n ? i18n.getLang() : 'ar';
+      const t = (k) => (i18n ? i18n.t(k) : '');
       const list = currentCategory === 'all' ? products : products.filter(p => p.category === currentCategory);
       const grid = document.getElementById('products-grid');
 
       if (!list.length) {
         grid.innerHTML = `
           <div class="sm:col-span-2 lg:col-span-3 bg-white rounded-2xl border border-charcoal/[0.06] py-14 px-6 text-center">
-            <p class="text-base font-medium text-charcoal mb-1.5">لا توجد منتجات مضافة في هذا القسم حالياً</p>
-            <p class="text-xs text-steel mb-5">تواصل معنا مباشرة عبر الواتساب للاستفسار عن المنتجات المتوفرة في المعرض وأسعار الجملة والتجزئة.</p>
+            <p class="text-base font-medium text-charcoal mb-1.5">${esc(t('emptyCatTitle'))}</p>
+            <p class="text-xs text-steel mb-5">${esc(t('emptyCatDesc'))}</p>
             <div class="flex flex-wrap items-center justify-center gap-3">
-              ${currentCategory !== 'all' ? `<button type="button" onclick="setCategory('all')" class="bg-charcoal hover:bg-burgundy text-white text-xs font-medium px-5 py-2.5 rounded-full transition">عرض كل المتاح</button>` : ''}
-              <a href="https://wa.me/${PHONE}" target="_blank" rel="noopener" class="border border-charcoal/15 hover:border-charcoal/40 text-xs font-medium px-5 py-2.5 rounded-full transition">تواصل عبر واتساب</a>
+              ${currentCategory !== 'all' ? `<button type="button" onclick="setCategory('all')" class="bg-charcoal hover:bg-burgundy text-white text-xs font-medium px-5 py-2.5 rounded-full transition">${esc(t('emptyCatShowAll'))}</button>` : ''}
+              <a href="https://wa.me/${PHONE}" target="_blank" rel="noopener" class="border border-charcoal/15 hover:border-charcoal/40 text-xs font-medium px-5 py-2.5 rounded-full transition">${esc(t('emptyCatWa'))}</a>
             </div>
           </div>
         `;
         return;
       }
 
-      grid.innerHTML = list.map(p => {
+      const askPos = lang === 'en' ? 'right-4' : 'left-4';
+      grid.innerHTML = list.map(raw => {
+        const p = i18n ? i18n.localizeProduct(raw, lang) : raw;
         const tags = Array.isArray(p.tags) ? p.tags.filter(Boolean) : [];
         return `
         <article class="group bg-white rounded-2xl overflow-hidden border border-charcoal/[0.06] hover:shadow-xl hover:shadow-charcoal/5 transition flex flex-col">
           <div class="relative aspect-[5/4] bg-[#EEF0F2] overflow-hidden">
             <img src="${esc(p.image)}" alt="${esc(p.name)}" class="zoom w-full h-full object-cover" style="object-position:${esc(p.pos || 'center')}" loading="lazy" />
-            <button type="button" onclick="quickAsk(${Number(p.id)})" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-white/90 hover:bg-white flex items-center justify-center text-charcoal shadow-sm" title="استفسار واتساب" aria-label="استفسار عن ${esc(p.name)}">
+            <button type="button" onclick="quickAsk(${Number(p.id)})" class="absolute top-4 ${askPos} w-9 h-9 rounded-full bg-white/90 hover:bg-white flex items-center justify-center text-charcoal shadow-sm" title="${esc(t('quickAskTitle'))}" aria-label="${esc(t('quickAskTitle'))} - ${esc(p.name)}">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.4-4 8-9 8a9.9 9.9 0 01-4.3-.95L3 20l1.4-3.7A7.6 7.6 0 013 12c0-4.4 4-8 9-8s9 3.6 9 8z"/></svg>
             </button>
           </div>
@@ -840,12 +855,12 @@
             <span class="block text-lg font-semibold mb-4">${esc(p.price)}</span>
             ${tags.length ? `
             <div class="flex flex-wrap gap-1.5 mb-5">
-              ${tags.map((t, i) => `<span class="inline-flex items-center gap-1 bg-soft text-[11px] text-steel px-2.5 py-1 rounded-full">${tagIcons[i % tagIcons.length]}${esc(t)}</span>`).join('')}
+              ${tags.map((tag, i) => `<span class="inline-flex items-center gap-1 bg-soft text-[11px] text-steel px-2.5 py-1 rounded-full">${tagIcons[i % tagIcons.length]}${esc(tag)}</span>`).join('')}
             </div>` : '<div class="mb-3"></div>'}
             <div class="mt-auto">
               <button type="button" onclick="addToCart(${Number(p.id)})" class="inline-flex items-center gap-2 bg-charcoal hover:bg-burgundy text-white text-[13px] font-medium px-6 py-3 rounded-full transition">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.3 2.3c-.63.63-.18 1.7.7 1.7H17"/></svg>
-                أضف للسلة
+                ${esc(t('addToCart'))}
               </button>
             </div>
           </div>
@@ -886,29 +901,34 @@
     function clearCart() { cart = []; updateCart(); }
 
     function updateCart() {
+      const i18n = window.AlghamadiI18n;
+      const lang = i18n ? i18n.getLang() : 'ar';
+      const t = (k) => (i18n ? i18n.t(k) : '');
       const total = cart.reduce((s, i) => s + i.qty, 0);
       document.getElementById('cart-count').textContent = total;
       document.getElementById('drawer-count').textContent = total;
       const box = document.getElementById('cart-items');
       document.getElementById('clear-cart-btn').classList.toggle('hidden', cart.length === 0);
       if (!cart.length) {
-        box.innerHTML = '<p class="text-center text-sm text-steel py-16">السلة فارغة — أضف منتجات من المتجر.</p>';
+        box.innerHTML = `<p class="text-center text-sm text-steel py-16">${esc(t('cartEmpty'))}</p>`;
         return;
       }
-      box.innerHTML = cart.map(i => `
+      box.innerHTML = cart.map(raw => {
+        const i = i18n ? i18n.localizeProduct(raw, lang) : raw;
+        return `
         <div class="flex items-center gap-4 p-3 rounded-2xl bg-soft">
-          <img src="${i.image}" alt="${i.name}" class="w-16 h-16 rounded-xl object-cover shrink-0" style="object-position:${i.pos || 'center'}" />
+          <img src="${esc(i.image)}" alt="${esc(i.name)}" class="w-16 h-16 rounded-xl object-cover shrink-0" style="object-position:${esc(i.pos || 'center')}" />
           <div class="flex-1 min-w-0">
-            <span class="block text-sm font-medium truncate">${i.name}</span>
-            <span class="block text-xs text-steel mb-2">${i.price}</span>
+            <span class="block text-sm font-medium truncate">${esc(i.name)}</span>
+            <span class="block text-xs text-steel mb-2">${esc(i.price)}</span>
             <div class="flex items-center gap-2">
-              <button type="button" onclick="changeQty(${i.id},1)" class="w-7 h-7 rounded-full bg-white text-sm">+</button>
-              <span class="text-sm font-semibold w-5 text-center">${i.qty}</span>
-              <button type="button" onclick="changeQty(${i.id},-1)" class="w-7 h-7 rounded-full bg-white text-sm">−</button>
+              <button type="button" onclick="changeQty(${Number(i.id)},1)" class="w-7 h-7 rounded-full bg-white text-sm">+</button>
+              <span class="text-sm font-semibold w-5 text-center">${Number(raw.qty)}</span>
+              <button type="button" onclick="changeQty(${Number(i.id)},-1)" class="w-7 h-7 rounded-full bg-white text-sm">−</button>
             </div>
           </div>
         </div>
-      `).join('');
+      `}).join('');
     }
 
     function toggleCart(open) {
@@ -927,26 +947,36 @@
     function openWA(msg) { window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, '_blank'); }
 
     function quickAsk(id) {
-      const p = products.find(x => x.id === id);
-      openWA(`السلام عليكم مؤسسة علي يوسف الغامدي للتجارة، أرغب بالاستفسار عن: ${p.name}`);
+      const i18n = window.AlghamadiI18n;
+      const lang = i18n ? i18n.getLang() : 'ar';
+      const raw = products.find(x => x.id === id);
+      const p = i18n && raw ? i18n.localizeProduct(raw, lang) : raw;
+      if (!p) return;
+      openWA(`${i18n.t('waAskPrefix')} ${p.name}`);
     }
 
     function checkoutWhatsApp() {
-      if (!cart.length) return openWA('السلام عليكم مؤسسة علي يوسف الغامدي للتجارة');
-      let m = 'السلام عليكم مؤسسة علي يوسف الغامدي للتجارة، أرغب بطلب:\n\n';
-      cart.forEach((i, n) => m += `${n + 1}. ${i.name} — الكمية: ${i.qty}\n`);
-      m += '\nيرجى إفادتي بالسعر والتوفر.';
+      const i18n = window.AlghamadiI18n;
+      const lang = i18n ? i18n.getLang() : 'ar';
+      if (!cart.length) return openWA(i18n.t('waGreeting'));
+      let m = i18n.t('waOrderHeader');
+      cart.forEach((raw, n) => {
+        const i = i18n ? i18n.localizeProduct(raw, lang) : raw;
+        m += `${n + 1}. ${i.name} — ${i18n.t('waQty')}: ${raw.qty}\n`;
+      });
+      m += i18n.t('waOrderFooter');
       openWA(m);
     }
 
     function sendCustomOrder(e) {
       e.preventDefault();
+      const i18n = window.AlghamadiI18n;
       const type = document.getElementById('custom-type').value;
       const details = document.getElementById('custom-details').value.trim();
       const name = document.getElementById('custom-name').value.trim();
-      let m = 'السلام عليكم مؤسسة علي يوسف الغامدي للتجارة، أرغب بطلب تفصيل / عرض سعر:\n\n';
-      if (name) m += `الاسم: ${name}\n`;
-      m += `نوع العمل: ${type}\nالمقاسات والتفاصيل: ${details}`;
+      let m = i18n.t('waCustomHeader');
+      if (name) m += `${i18n.t('waNameLabel')}: ${name}\n`;
+      m += `${i18n.t('waTypeLabel')}: ${type}\n${i18n.t('waDetailsLabel')}: ${details}`;
       openWA(m);
     }
 
@@ -1023,10 +1053,16 @@
       updateProductsSchema(products);
     }
 
+    window.onLanguageChanged = () => {
+      renderProducts();
+      updateCart();
+    };
+
     window.addEventListener('storage', (e) => {
       if (e.key === 'alghamadi_products_v2') loadStoreProducts();
     });
 
+    window.AlghamadiI18n.init();
     loadStoreProducts();
     updateCart();
   </script>

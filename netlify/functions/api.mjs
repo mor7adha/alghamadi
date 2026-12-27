@@ -266,9 +266,11 @@ export default async (req) => {
       const item = {
         id: nextId,
         name,
+        nameEn: String(body.nameEn || "").trim(),
         category,
         price,
         description,
+        descriptionEn: String(body.descriptionEn || "").trim(),
         image: imagePath,
         pos: "center",
         tags,
@@ -299,9 +301,13 @@ export default async (req) => {
       products[idx] = {
         ...existing,
         name: String(body.name ?? existing.name).trim() || existing.name,
+        nameEn: String(body.nameEn ?? existing.nameEn ?? "").trim(),
         price: String(body.price ?? existing.price).trim() || existing.price,
         description: String(
           body.description ?? existing.description ?? ""
+        ).trim(),
+        descriptionEn: String(
+          body.descriptionEn ?? existing.descriptionEn ?? ""
         ).trim(),
         category:
           body.category === "stainless"

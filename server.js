@@ -229,9 +229,11 @@ const server = http.createServer(async (req, res) => {
       const item = {
         id: nextId,
         name,
+        nameEn: String(body.nameEn || '').trim(),
         category,
         price,
         description,
+        descriptionEn: String(body.descriptionEn || '').trim(),
         image: imagePath,
         pos: 'center',
         tags,
@@ -264,8 +266,10 @@ const server = http.createServer(async (req, res) => {
       products[idx] = {
         ...existing,
         name: name || existing.name,
+        nameEn: String(body.nameEn ?? existing.nameEn ?? '').trim(),
         price: price || existing.price,
         description,
+        descriptionEn: String(body.descriptionEn ?? existing.descriptionEn ?? '').trim(),
         category,
         image: imagePath || existing.image,
         tags,
