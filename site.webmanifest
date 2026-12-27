@@ -1,0 +1,19 @@
+{
+  "name": "مؤسسة علي يوسف الغامدي للتجارة",
+  "short_name": "الغامدي ستانلس",
+  "description": "تجهيز المطاعم والمطابخ وتفصيل جميع أعمال الفولاذ والستانلس ستيل حسب الطلب في جدة — جملة وتجزئة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#1C2228",
+  "icons": [
+    {
+      "src": "/assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

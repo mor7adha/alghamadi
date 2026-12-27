@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://alghamdi.store/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://alghamdi.store/assets/hero-dark.jpg</image:loc>
+      <image:title>تجهيز مطاعم ومطابخ وتفصيل ستانلس ستيل — مؤسسة علي يوسف الغامدي للتجارة جدة</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alghamdi.store/assets/mosaic-tables.jpg</image:loc>
+      <image:title>طاولة عمل وتحضير ستانلس ستيل 304 تفصيل حسب الطلب في جدة</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alghamdi.store/assets/cat-sinks.jpg</image:loc>
+      <image:title>مغسلة ستانلس ستيل حوضين تجارية للمطاعم والمطابخ المركزية</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alghamdi.store/assets/cat-shelves.jpg</image:loc>
+      <image:title>وحدة أرفف وتخزين ستانلس ستيل عالية التحمل للمطاعم والمستودعات</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alghamdi.store/assets/blueprint-split.jpg</image:loc>
+      <image:title>تصنيع وتفصيل أعمال الفولاذ والستانلس ستيل من المخطط إلى التسليم</image:title>
+    </image:image>
+  </url>
+</urlset>
