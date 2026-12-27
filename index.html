@@ -156,15 +156,17 @@
                 {
                   "@type": "Offer",
                   "itemOffered": {
-                    "@type": "Product",
-                    "name": "قدور وصاجات طبخ تجارية جملة وتجزئة"
+                    "@type": "Service",
+                    "name": "توريد قدور وصاجات طبخ تجارية جملة وتجزئة",
+                    "description": "توريد قدور طبخ ستانلس ستيل ثقيلة وصاجات طبخ وشواء تجارية للمطاعم والمطابخ بالجملة والتجزئة."
                   }
                 },
                 {
                   "@type": "Offer",
                   "itemOffered": {
-                    "@type": "Product",
-                    "name": "صواني تقديم ومعدات ضيافة وبوفيهات"
+                    "@type": "Service",
+                    "name": "توريد صواني تقديم ومعدات ضيافة وبوفيهات",
+                    "description": "توريد سخانات بوفيه وصواني تقديم ومعدات ضيافة للفنادق والمطاعم والمناسبات بالجملة والتجزئة."
                   }
                 }
               ]
@@ -968,25 +970,42 @@
           ? p.image
           : `${origin}/${String(p.image || '').replace(/^\/+/, '')}`;
         const numMatch = String(p.price || '').replace(/[,٬]/g, '').match(/(\d+(?:\.\d+)?)/);
-        const offer = {
-          '@type': 'Offer',
-          availability: 'https://schema.org/InStock',
-          priceCurrency: 'SAR',
-          url: `${origin}/#products`,
-          seller: { '@id': `${origin}/#business` }
-        };
-        if (numMatch) offer.price = numMatch[1];
+
+        // Google Product Snippets require a numeric price; emit Product only when priced, and Service for custom-quote items
+        if (numMatch) {
+          return {
+            '@type': 'ListItem',
+            position: idx + 1,
+            item: {
+              '@type': 'Product',
+              name: p.name,
+              description: p.description || p.name,
+              image: imgUrl,
+              category: p.category === 'stainless' ? 'تفصيل ستانلس ستيل' : 'معدات مطاعم وأدوات مطبخ',
+              brand: { '@type': 'Brand', name: 'مؤسسة علي يوسف الغامدي للتجارة' },
+              offers: {
+                '@type': 'Offer',
+                price: numMatch[1],
+                priceCurrency: 'SAR',
+                availability: 'https://schema.org/InStock',
+                url: `${origin}/#products`,
+                seller: { '@id': `${origin}/#business` }
+              }
+            }
+          };
+        }
+
         return {
           '@type': 'ListItem',
           position: idx + 1,
           item: {
-            '@type': 'Product',
+            '@type': 'Service',
             name: p.name,
             description: p.description || p.name,
             image: imgUrl,
-            category: p.category === 'stainless' ? 'تفصيل ستانلس ستيل' : 'معدات مطاعم وأدوات مطبخ',
-            brand: { '@type': 'Brand', name: 'مؤسسة علي يوسف الغامدي للتجارة' },
-            offers: offer
+            serviceType: p.category === 'stainless' ? 'تفصيل ستانلس ستيل حسب المقاس' : 'توريد معدات مطاعم وأدوات مطبخ',
+            provider: { '@id': `${origin}/#business` },
+            areaServed: { '@type': 'Country', name: 'المملكة العربية السعودية' }
           }
         };
       });
