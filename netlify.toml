@@ -10,6 +10,11 @@
   to = "/admin.html"
   status = 200
 
+[[redirects]]
+  from = "/haraj-alsawarikh-steel"
+  to = "/haraj-alsawarikh-steel.html"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]

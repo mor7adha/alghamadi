@@ -8,11 +8,11 @@
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://alghamdi.store/assets/hero-dark.jpg</image:loc>
-      <image:title>تجهيز مطاعم ومطابخ وتفصيل ستانلس ستيل — مؤسسة علي يوسف الغامدي للتجارة جدة</image:title>
+      <image:title>تجهيز مطاعم ومطابخ وتفصيل ستانلس ستيل في حراج الصواريخ بجدة — مؤسسة علي يوسف الغامدي للتجارة</image:title>
     </image:image>
     <image:image>
       <image:loc>https://alghamdi.store/assets/mosaic-tables.jpg</image:loc>
-      <image:title>طاولة عمل وتحضير ستانلس ستيل 304 تفصيل حسب الطلب في جدة</image:title>
+      <image:title>طاولة عمل وتحضير ستانلس ستيل 304 تفصيل حسب الطلب في حراج الصواريخ جدة</image:title>
     </image:image>
     <image:image>
       <image:loc>https://alghamdi.store/assets/cat-sinks.jpg</image:loc>
@@ -25,6 +25,16 @@
     <image:image>
       <image:loc>https://alghamdi.store/assets/blueprint-split.jpg</image:loc>
       <image:title>تصنيع وتفصيل أعمال الفولاذ والستانلس ستيل من المخطط إلى التسليم</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alghamdi.store/haraj-alsawarikh-steel</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://alghamdi.store/assets/blueprint-split.jpg</image:loc>
+      <image:title>محل تفصيل استيل وستانلس ستيل في حراج الصواريخ بجدة — مؤسسة علي يوسف الغامدي للتجارة</image:title>
     </image:image>
   </url>
 </urlset>

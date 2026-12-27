@@ -6,8 +6,8 @@
 
   const DICT = {
     ar: {
-      pageTitle: 'مؤسسة علي يوسف الغامدي للتجارة | تفصيل ستانلس ستيل وتجهيز المطاعم في جدة',
-      pageDesc: 'مؤسسة علي يوسف الغامدي للتجارة في جدة (سوق التوفير، باب 9، محل 29-31-159): تفصيل ستانلس ستيل 304 (استيل) حسب المقاس — طاولات عمل، مغاسل، أرفف — وتجارة جملة وتجزئة لمعدات المطاعم وأدوات المطبخ والبوفيهات. واتساب 0569164589.',
+      pageTitle: 'مؤسسة علي يوسف الغامدي للتجارة | تفصيل ستانلس ستيل (استيل) وتجهيز المطاعم في حراج الصواريخ بجدة',
+      pageDesc: 'أفضل محل تفصيل ستانلس ستيل (استيل 304) وتجهيز مطاعم في حراج الصواريخ بجدة — مؤسسة علي يوسف الغامدي للتجارة، سوق التوفير، حي المحجر، باب (9)، محل (29-31-159). طاولات عمل، مغاسل، أرفف، وأدوات مطبخ جملة وتجزئة. واتساب 0569164589.',
       langSwitch: 'EN',
       langSwitchLabel: 'Switch to English',
 
@@ -25,7 +25,7 @@
 
       heroEyebrow: 'جملة · تجزئة · تفصيل',
       heroTitle: 'شريكك المتكامل لتجهيز المطاعم والمطابخ وتفصيل الستانلس ستيل',
-      heroDesc: 'أدوات ومعدات جاهزة، وتصنيع دقيق لجميع أعمال الفولاذ حسب المقاس — من جدة.',
+      heroDesc: 'أدوات ومعدات جاهزة، وتصنيع دقيق لجميع أعمال الفولاذ حسب المقاس — حراج الصواريخ، سوق التوفير، جدة.',
       heroCtaQuote: 'اطلب تفصيل أو عرض سعر',
       heroCtaBrowse: 'تصفح المنتجات',
 
@@ -95,14 +95,14 @@
 
       faqEyebrow: 'الأسئلة الشائعة',
       faqTitle: 'كل ما تحتاج معرفته عن التفصيل والتجهيز',
-      faq1Q: 'هل تقومون بتفصيل أعمال الستانلس ستيل (الاستيل) حسب المقاس في جدة؟',
-      faq1A: 'نعم، في مؤسسة علي يوسف الغامدي للتجارة نفصّل جميع أعمال الفولاذ والستانلس ستيل حسب المقاس المطلوب بدقة عالية، بما يشمل طاولات العمل والتحضير، مغاسل وأحواض المطاعم، أرفف ووحدات التخزين، وتجهيز المطابخ التجارية الكاملة في جدة ومختلف مناطق المملكة.',
+      faq1Q: 'فين أحصل محل يسوي تفصيل استيل (ستانلس ستيل) في حراج الصواريخ بجدة؟',
+      faq1A: 'مؤسسة علي يوسف الغامدي للتجارة تقع في حراج الصواريخ بجدة داخل سوق التوفير (حي المحجر، باب رقم 9، محل رقم 29-31-159)، ونفصّل جميع أعمال الستانلس ستيل 304 (الاستيل) حسب المقاس مثل طاولات العمل والتحضير، مغاسل وأحواض المطاعم، وأرفف التخزين مع تجهيز المطابخ التجارية الكاملة. للتواصل واتساب: 0569164589.',
       faq2Q: 'هل البيع لديكم بالجملة أم بالتجزئة؟',
-      faq2A: 'نوفر البيع بالجملة والتجزئة معاً؛ نخدم أصحاب المطاعم والكافيهات والفنادق والمطابخ المركزية والسحابية بأسعار الجملة وتجهيز المشاريع، كما نخدم الأفراد بالتجزئة في معرضنا بسوق التوفير بجدة.',
+      faq2A: 'نوفر البيع بالجملة والتجزئة معاً؛ نخدم أصحاب المطاعم والكافيهات والفنادق والمطابخ المركزية والسحابية بأسعار الجملة وتجهيز المشاريع، كما نخدم الأفراد بالتجزئة في معرضنا بسوق التوفير في حراج الصواريخ بجدة.',
       faq3Q: 'ما نوع الستانلس ستيل المستخدم في طاولات ومغاسل المطاعم؟',
       faq3A: 'نستخدم خامات ستانلس ستيل 304 الغذائي المقاوم للصدأ والرطوبة والحرارة العالية، مع لحام نظيف وزوايا دقيقة وتشطيب مصقول يسهل تنظيفه ويتحمل ضغط العمل اليومي في المطابخ التجارية.',
-      faq4Q: 'أين يقع موقع مؤسسة علي يوسف الغامدي للتجارة في جدة؟',
-      faq4AHtml: 'يقع معرضنا في مدينة جدة، سوق التوفير، باب رقم (9)، محل رقم (29-31-159)، ويمكن الوصول إلينا مباشرة عبر خرائط جوجل أو التواصل على الجوال والواتساب <span dir="ltr" class="font-medium text-charcoal">0569164589</span>.',
+      faq4Q: 'أين يقع موقع مؤسسة علي يوسف الغامدي للتجارة في حراج الصواريخ بجدة؟',
+      faq4AHtml: 'يقع معرضنا في جدة، حراج الصواريخ، سوق التوفير (حي المحجر 22425)، باب رقم (9)، محل رقم (29-31-159)، ويمكن الوصول إلينا مباشرة عبر خرائط جوجل أو التواصل على الجوال والواتساب <span dir="ltr" class="font-medium text-charcoal">0569164589</span>.',
       faq5Q: 'كيف أطلب تفصيل ستانلس ستيل أو عرض سعر لتجهيز مطعم؟',
       faq5AHtml: 'يمكنك التواصل معنا مباشرة عبر الواتساب على الرقم <span dir="ltr" class="font-medium text-charcoal">0569164589</span> أو عبر نموذج طلب التفصيل في الموقع؛ أرسل لنا نوع القطعة والمقاسات التقريبية وسنحدد المواصفات والسعر ثم نبدأ التصنيع حتى التسليم والتركيب.',
       faq6Q: 'هل توفرون أدوات المطبخ ومعدات البوفيهات والضيافة الجاهزة؟',
@@ -112,13 +112,14 @@
       contactTitle: 'جاهزين نجهّز مطبخك',
       phoneLabel: 'الجوال / واتساب',
       addressLabel: 'العنوان',
-      addressText: 'جدة، سوق التوفير، باب رقم (9)، محل رقم (29-31-159)',
+      addressText: 'جدة، حراج الصواريخ، سوق التوفير، باب رقم (9)، محل رقم (29-31-159)',
       btnWaChat: 'محادثة واتساب',
       btnCall: 'اتصال مباشر',
       btnMap: 'فتح الخريطة',
 
       footerBrand: 'مؤسسة علي يوسف الغامدي للتجارة',
-      footerAddress: 'جدة، سوق التوفير، باب رقم (9)، محل رقم (29-31-159)',
+      footerAddress: 'جدة، حراج الصواريخ، سوق التوفير، باب رقم (9)، محل رقم (29-31-159)',
+      footerLocalGuide: 'تفصيل استيل حراج الصواريخ جدة',
 
       cartTitlePrefix: 'سلة الطلب',
       cartSubtitle: 'تُرسل مباشرة عبر الواتساب',
@@ -139,8 +140,8 @@
     },
 
     en: {
-      pageTitle: 'Ali Yousef Alghamdi Trading Est. | Stainless Steel Fabrication & Restaurant Equipment in Jeddah',
-      pageDesc: 'Ali Yousef Alghamdi Trading Est. in Jeddah (Al-Tawfeer Market, Gate 9, Shop 29-31-159): Custom 304 stainless steel fabrication — work tables, sinks, shelving — and wholesale/retail restaurant & kitchen equipment. WhatsApp +966569164589.',
+      pageTitle: 'Ali Yousef Alghamdi Trading Est. | Custom Stainless Steel & Restaurant Equipment — Haraj Al-Sawarikh, Jeddah',
+      pageDesc: 'Ali Yousef Alghamdi Trading Est. in Haraj Al-Sawarikh, Jeddah (Al-Tawfeer Market, Al-Mahjar, Gate 9, Shop 29-31-159): Custom 304 stainless steel fabrication — work tables, sinks, shelving — and wholesale/retail restaurant & kitchen equipment. WhatsApp +966569164589.',
       langSwitch: 'عربي',
       langSwitchLabel: 'التبديل إلى العربية',
 
@@ -158,7 +159,7 @@
 
       heroEyebrow: 'WHOLESALE · RETAIL · CUSTOM',
       heroTitle: 'Your Complete Partner for Restaurant Kitchens & Custom Stainless Steel',
-      heroDesc: 'Ready-to-ship kitchenware and precision custom stainless steel fabrication — based in Jeddah.',
+      heroDesc: 'Ready-to-ship kitchenware and precision custom stainless steel fabrication — Haraj Al-Sawarikh, Al-Tawfeer Market, Jeddah.',
       heroCtaQuote: 'Request Custom Quote',
       heroCtaBrowse: 'Browse Products',
 
@@ -228,14 +229,14 @@
 
       faqEyebrow: 'FAQ',
       faqTitle: 'Everything About Custom Work & Supply',
-      faq1Q: 'Do you fabricate custom stainless steel equipment to measure in Jeddah?',
-      faq1A: 'Yes. At Ali Yousef Alghamdi Trading Est., we custom-fabricate all steel and stainless steel works to exact dimensions — including prep work tables, commercial sinks, shelving units, and complete restaurant kitchens in Jeddah and across Saudi Arabia.',
+      faq1Q: 'Where can I find a custom stainless steel fabrication shop in Haraj Al-Sawarikh, Jeddah?',
+      faq1A: 'Ali Yousef Alghamdi Trading Est. is located inside Haraj Al-Sawarikh in Jeddah (Al-Tawfeer Market, Al-Mahjar, Gate 9, Shop 29-31-159). We custom-fabricate 304 stainless steel prep work tables, commercial sinks, shelving units, and complete restaurant kitchens. WhatsApp: 0569164589.',
       faq2Q: 'Do you sell wholesale or retail?',
-      faq2A: 'We offer both wholesale and retail. We supply restaurants, cafes, hotels, central kitchens, and cloud kitchens at project/wholesale rates, as well as retail customers at our Jeddah showroom.',
+      faq2A: 'We offer both wholesale and retail. We supply restaurants, cafes, hotels, central kitchens, and cloud kitchens at project/wholesale rates, as well as retail customers at our Al-Tawfeer Market showroom in Haraj Al-Sawarikh, Jeddah.',
       faq3Q: 'What grade of stainless steel do you use for tables and sinks?',
       faq3A: 'We use food-grade 304 stainless steel that resists rust, moisture, and high heat, finished with clean welds and smooth corners built for heavy daily commercial kitchen use.',
-      faq4Q: 'Where is Ali Yousef Alghamdi Trading Est. located in Jeddah?',
-      faq4AHtml: 'Our showroom is located in Jeddah, Al-Tawfeer Market, Gate (9), Shop (29-31-159). You can reach us via Google Maps or call/WhatsApp <span dir="ltr" class="font-medium text-charcoal">0569164589</span>.',
+      faq4Q: 'Where is Ali Yousef Alghamdi Trading Est. located in Haraj Al-Sawarikh, Jeddah?',
+      faq4AHtml: 'Our showroom is located in Jeddah, Haraj Al-Sawarikh, Al-Tawfeer Market (Al-Mahjar 22425), Gate (9), Shop (29-31-159). You can reach us via Google Maps or call/WhatsApp <span dir="ltr" class="font-medium text-charcoal">0569164589</span>.',
       faq5Q: 'How can I request a custom stainless steel quote or restaurant setup?',
       faq5AHtml: 'Message us directly on WhatsApp at <span dir="ltr" class="font-medium text-charcoal">0569164589</span> or use the custom order form above with your item type and approximate measurements. We will confirm specifications and pricing promptly.',
       faq6Q: 'Do you supply ready cookware, buffet, and hospitality equipment?',
@@ -245,13 +246,14 @@
       contactTitle: 'Ready to Equip Your Kitchen',
       phoneLabel: 'Phone / WhatsApp',
       addressLabel: 'Address',
-      addressText: 'Jeddah, Al-Tawfeer Market, Gate (9), Shop (29-31-159)',
+      addressText: 'Jeddah, Haraj Al-Sawarikh, Al-Tawfeer Market, Gate (9), Shop (29-31-159)',
       btnWaChat: 'WhatsApp Chat',
       btnCall: 'Call Directly',
       btnMap: 'Open Map',
 
       footerBrand: 'Ali Yousef Alghamdi Trading Est.',
-      footerAddress: 'Jeddah, Al-Tawfeer Market, Gate (9), Shop (29-31-159)',
+      footerAddress: 'Jeddah, Haraj Al-Sawarikh, Al-Tawfeer Market, Gate (9), Shop (29-31-159)',
+      footerLocalGuide: 'Haraj Al-Sawarikh Stainless Steel Guide',
 
       cartTitlePrefix: 'Order Cart',
       cartSubtitle: 'Sent directly via WhatsApp',
